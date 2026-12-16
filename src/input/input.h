@@ -1,13 +1,25 @@
 #pragma once
 #include <termios.h>
 
+struct IptEvent
+{
+  char key = '\0';
+  int x = -1;
+  int y = -1;
+  int scrollX = 0;
+  int bottom = -1;
+  bool isMouse = false;
+  bool pressed = false;
+  bool released = false;
+};
+
 class Input
 {
 public:
   Input();
   ~Input(); // im larping i have no idea what this does
 
-  char getIpt();
+  IptEvent getIpt();
 
 private:
   termios settings;
