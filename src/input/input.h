@@ -24,5 +24,9 @@ public:
 
 private:
   termios settings;
+  char rawBuffer[1024];
+  int bufferLen = 0;
+  int bufferPos = 0;
+  bool nextChar(char &out);
   bool init = false;
 };

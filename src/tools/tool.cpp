@@ -1,8 +1,8 @@
-#include <tool.h>
+#include "tool.h"
 #include <cmath>
 #include <algorithm>
 
-Tool::Tool(int rad, int val) : rad(rad), val(val)
+Tool::Tool(int rad, int val, bool valChange) : rad(rad), val(val), valChange(valChange)
 {
 }
 

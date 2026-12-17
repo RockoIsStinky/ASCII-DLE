@@ -6,7 +6,7 @@
 class Tool
 {
 public:
-  Tool(int rad, int val = 0);
+  Tool(int rad, int val = 0, bool valChange = true);
   int getRad() const;
   bool canChange() const;
   uint8_t getVal() const;

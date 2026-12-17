@@ -4,23 +4,36 @@
 
 #include <unistd.h>
 
+bool Input::nextChar(char &out)
+{
+  if (bufferPos >= bufferLen)
+  {
+    bufferLen = read(STDIN_FILENO, rawBuffer, sizeof(rawBuffer));
+    bufferPos = 0;
+    if (bufferLen <= 0)
+      return false;
+  }
+  out = rawBuffer[bufferPos++];
+  return true;
+}
+
 Input::Input()
 {
   // init i took from some random stack overflow forum
   if (tcgetattr(STDIN_FILENO, &settings) == -1)
     return;
   termios raw = settings;
-  raw.c_lflag &= ~(ICANON | ECHO);
+  raw.c_iflag &= ~(ICRNL | IXON | BRKINT | INPCK | ISTRIP);
+  raw.c_lflag &= ~(ICANON | ECHO | ISIG | IEXTEN);
+
   // read one char at a time
-  raw.c_cc[VMIN] = 1;
+  raw.c_cc[VMIN] = 0;
   raw.c_cc[VTIME] = 0;
 
-  if (tcsetattr(STDIN_FILENO, TCSAFLUSH, &raw) == -1)
+  if (tcsetattr(STDIN_FILENO, TCSANOW, &raw) == -1)
     return;
   init = true;
-  std::cout << "\033[?1000h"
-            << "\033[?1002h"
-            << "\033[?1003h"
+  std::cout << "\033[?1003h" // events
             << "\033[?1006h"
 
             << std::flush; // bullshit i dont know what im doing
@@ -41,7 +54,7 @@ IptEvent Input::getIpt()
 {                       // input parser
   IptEvent event = {0}; // rst
   char key;
-  if (read(STDIN_FILENO, &key, 1) != 1)
+  if (!nextChar(key))
     return event;
   if (key != '\033') // escape key
   {
@@ -49,15 +62,14 @@ IptEvent Input::getIpt()
     return event;
   }
   char ipt[2];
-  if (read(STDIN_FILENO, &ipt[0], 1) != 1 ||
-      read(STDIN_FILENO, &ipt[1], 1) != 1)
+  if (!nextChar(ipt[0]) || !nextChar(ipt[1]))
     return event;
 
   if (ipt[1] == '<')
   {
     char buffer[32];
     int i = 0;
-    while (i < 31 && read(STDIN_FILENO, &buffer[i], 1) == 1)
+    while (i < 31 && nextChar(buffer[i]))
     {
       if (buffer[i] == 'M' || buffer[i] == 'm')
         break;
@@ -71,7 +83,6 @@ IptEvent Input::getIpt()
     {
       event.isMouse = true;
       bool scrollin = (btn & 64) != 0;
-      event.pressed = (action == 'M') && ((btn & 3) != 3) && !scrollin;
 
       if (scrollin)
       {
@@ -95,11 +106,11 @@ IptEvent Input::getIpt()
         }
       }
 
-      else
+      else if ((btn & 32) == 0)
       {
         if (action == 'M' && ((btn & 3) != 3))
           event.pressed = true;
-        else if (action == 'm' || ((btn & 3) == 3))
+        else if (action == 'm')
           event.released = true;
       }
     }
