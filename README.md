@@ -7,8 +7,7 @@ ASCII-DLE is a piece of shitty software made to run natively in your terminal (f
 <img src="https://emoji.slack-edge.com/T09V59WQY1E/arson/db73b5a33c4e87b9.png" width=50><img src="https://emoji.slack-edge.com/T09V59WQY1E/cooll-thumbs/a947fc7e084a6474.png" width=50><img src="https://emoji.slack-edge.com/T09V59WQY1E/sho/ee5abe9bf3c1d5be.png" width=50>
 <img src="https://emoji.slack-edge.com/T09V59WQY1E/arson/db73b5a33c4e87b9.png" width=50><img src="https://emoji.slack-edge.com/T09V59WQY1E/cooll-thumbs/a947fc7e084a6474.png" width=50><img src="https://emoji.slack-edge.com/T09V59WQY1E/sho/ee5abe9bf3c1d5be.png" width=50>
 <img src="https://emoji.slack-edge.com/T09V59WQY1E/arson/db73b5a33c4e87b9.png" width=50><img src="https://emoji.slack-edge.com/T09V59WQY1E/cooll-thumbs/a947fc7e084a6474.png" width=50><img src="https://emoji.slack-edge.com/T09V59WQY1E/sho/ee5abe9bf3c1d5be.png" width=50>
-<img src="https://emoji.slack-edge.com/T09V59WQY1E/arson/db73b5a33c4e87b9.png" width=50><img src="https://emoji.slack-edge.com/T09V59WQY1E/cooll-thumbs/a947fc7e084a6474.png" width=50><img src="https://emoji.slack-edge.com/T09V59WQY1E/sho/ee5abe9bf3c1d5be.png" width=50><img src="https://emoji.slack-edge.com/T09V59WQY1E/arson/db73b5a33c4e87b9.png" width=50><img src="https://emoji.slack-edge.com/T09V59WQY1E/cooll-thumbs/a947fc7e084a6474.png" width=50><img src="https://emoji.slack-edge.com/T09V59WQY1E/sho/ee5abe9bf3c1d5be.png" width=50>
-<img src="https://emoji.slack-edge.com/T09V59WQY1E/arson/db73b5a33c4e87b9.png" width=50>
+<img src="https://emoji.slack-edge.com/T09V59WQY1E/arson/db73b5a33c4e87b9.png" width=50><img src="https://emoji.slack-edge.com/T09V59WQY1E/cooll-thumbs/a947fc7e084a6474.png" width=50><img src="https://emoji.slack-edge.com/T09V59WQY1E/sho/ee5abe9bf3c1d5be.png" width=50><img src="https://emoji.slack-edge.com/T09V59WQY1E/arson/db73b5a33c4e87b9.png" width=50>
 </p>
 <p align="center">
   <img src="modernartwarning/wierdblobs.png" width=10000>
