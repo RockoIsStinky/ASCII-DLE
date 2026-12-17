@@ -9,6 +9,7 @@
 #include <stdio.h>
 #include <cstdio>
 #include <iostream>
+#include <chrono>
 
 void Editor::run()
 {
@@ -17,9 +18,15 @@ void Editor::run()
   Renderer renderer;
   Input input;
   toolSize = 3;
+  toolBlur = 0.0f;
   running = true;
   drawing = false;
-  std::cout << "\033[2J\033[H";
+
+  using Clock = std::chrono::steady_clock;
+  auto lastSpaceTime = Clock::now() - std::chrono::seconds(10);
+
+  std::cout
+      << "\033[2J\033[H";
   renderer.render(canvas);
 
   Tool pencil(5, 0); // black ink
@@ -27,6 +34,10 @@ void Editor::run()
 
   Toolbar toolbar({pencil, eraser});
   toolbar.setTool(0);
+  Tool initialTool = toolbar.getTool();
+  int toolVal = initialTool.getVal();
+  canChange = initialTool.canChange();
+
   cX = canvas.getSizeX() / 2.0;
   cY = canvas.getSizeY() / 2.0;
 
@@ -34,7 +45,8 @@ void Editor::run()
   {
     IptEvent event = input.getIpt();
     char key = event.key;
-    // basicinputs
+
+    // mouse inputs
     if (event.isMouse)
     { // js flashbacks nonono
       cX = event.x - 1;
@@ -47,14 +59,39 @@ void Editor::run()
       {
         drawing = false;
       }
-      toolSize += event.scrollX;
-      if (toolSize < 1)
-        toolSize = 1;
+
+      auto msSinceSpace = std::chrono::duration_cast<std::chrono::milliseconds>(
+                              Clock::now() - lastSpaceTime)
+                              .count();
+      bool spaceHeld = (msSinceSpace < 600);
+      if (spaceHeld && canChange)
+      {
+        toolVal -= event.scrollY * 10;
+        if (toolVal < 0)
+          toolVal = 0;
+        if (toolVal > 255)
+          toolVal = 255;
+      }
+      else
+      {
+        toolSize += event.scrollY;
+        if (toolSize < 1)
+          toolSize = 1;
+      }
+
+      toolBlur += event.scrollX / 10.0f;
+      if (toolBlur < 0.0f)
+        toolBlur = 0.0;
+      else if (toolBlur > 10.0f)
+        toolBlur = 10.0;
     }
     else
     {
       switch (key)
       {
+      case ' ':
+        lastSpaceTime = Clock::now();
+        break;
       case 'w':
         cY--;
         break;
@@ -67,12 +104,25 @@ void Editor::run()
       case 'd':
         cX++;
         break;
-      case '0' ... '9':
+
+      case '1' ... '9':
       {
         int idx = key - '1'; // convert to int
         if (toolbar.hasTool(idx))
+        {
           toolbar.setTool(idx);
-        break;
+          Tool tool = toolbar.getTool();
+
+          if (!tool.canChange())
+          {
+            toolVal = tool.getVal();
+            canChange = false;
+          }
+          else
+            canChange = true;
+
+          break;
+        }
       }
 
       case 'q':
@@ -81,21 +131,22 @@ void Editor::run()
       }
     }
     Canvas preview = canvas;
-    int toolVal = toolbar.getTool().getVal();
     if (drawing)
     {
-      toolbar.getTool().draw(canvas, cX, cY, toolSize, toolVal);
+      toolbar.getTool().draw(canvas, cX, cY, toolSize, toolVal, toolBlur);
       preview = canvas;
     }
     else
     {
-      toolbar.getTool().draw(preview, cX, cY, toolSize, toolVal);
+      toolbar.getTool().draw(preview, cX, cY, toolSize, toolVal, toolBlur);
     }
     renderer.render(preview);
-
     std::cout << "\033[2K\r"
               << "X: " << cX
               << " Y: " << cY
+              << " | size: " << toolSize
+              << " | blur: " << toolBlur
+              << " | val: " << toolVal
               << std::flush;
   }
 }

@@ -7,6 +7,7 @@ struct IptEvent
   int x = -1;
   int y = -1;
   int scrollX = 0;
+  int scrollY = 0;
   int bottom = -1;
   bool isMouse = false;
   bool pressed = false;

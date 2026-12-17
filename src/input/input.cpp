@@ -22,6 +22,7 @@ Input::Input()
             << "\033[?1002h"
             << "\033[?1003h"
             << "\033[?1006h"
+
             << std::flush; // bullshit i dont know what im doing
 }
 
@@ -31,6 +32,7 @@ Input::~Input()
             << "\033[?1003l"
             << "\033[?1002l"
             << "\033[?1000l"
+
             << std::flush;
   if (init)
     tcsetattr(STDIN_FILENO, TCSANOW, &settings);
@@ -73,12 +75,26 @@ IptEvent Input::getIpt()
 
       if (scrollin)
       {
+        // bit decoder or some bullshit i don't know what i'm doing please h
         int scrollDir = btn & 3;
-        if (scrollDir == 0)
-          event.scrollX--;
-        else if (scrollDir == 1)
-          event.scrollX++;
+        bool blur = (btn & 16) != 0;
+        if (!blur)
+        {
+
+          if (scrollDir == 0)
+            event.scrollY--;
+          else if (scrollDir == 1)
+            event.scrollY++;
+        }
+        else
+        {
+          if (scrollDir == 0)
+            event.scrollX--;
+          else if (scrollDir == 1)
+            event.scrollX++;
+        }
       }
+
       else
       {
         if (action == 'M' && ((btn & 3) != 3))
