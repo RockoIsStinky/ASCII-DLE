@@ -1,7 +1,6 @@
-
 CXX = clang++
 CXXFLAGS = -std=c++17 -Wall -Wextra
-INCLUDES = -Isrc/editor -Isrc/input -Isrc/rendering -Isrc/tools
+INCLUDES = -Isrc/editor -Isrc/input -Isrc/rendering -Isrc/tools -Isrc/toolbar
 
 SOURCES = $(shell find src -name '*.cpp')
 TARGET = build/fartlington

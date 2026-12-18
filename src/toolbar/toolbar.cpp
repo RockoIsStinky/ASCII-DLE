@@ -1,10 +1,16 @@
 #include "toolbar.h"
 
+Toolbar::Toolbar(std::vector<Tool *> tools)
+    : tools(tools), toolIdx(0)
+{
+}
+
 int Toolbar::getIdx() const
 {
   return toolIdx;
 }
-std::vector<Tool> Toolbar::getTools() const
+
+std::vector<Tool *> Toolbar::getTools() const
 {
   return tools;
 }
@@ -12,7 +18,7 @@ bool Toolbar::hasTool(int idx) const
 {
   return idx >= 0 && idx < static_cast<int>(tools.size());
 }
-Tool Toolbar::getTool() const
+Tool *Toolbar::getTool() const
 {
   return tools[toolIdx];
 }

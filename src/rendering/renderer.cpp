@@ -8,7 +8,7 @@
 
 void Renderer::render(const Canvas &canvas) const
 {
-  const std::string ramp = "$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft1?+|(){}[]?-_+~<>i!lI;:,^`'. "; // brightness ramp, ascii shit
+  const std::string ramp = "@B8#B%*oahkbdpqwmZO0QLCJUYXzcvunxrjft/\\|()1{}[]?-_+~<>i!lI;:,\"^`'. "; // brightness ramp, ascii shit
   std::string frame;                                                                                // the ascii canvas
   for (int y = 0; y < canvas.getSizeY(); y++)
   {

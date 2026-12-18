@@ -4,13 +4,25 @@
 #include "input.h"
 #include "renderer.h"
 #include "canvas.h"
-#include "../tools/tool.h"
-#include "../toolbar/toolbar.h"
+#include "toolInput.h"
+#include "paintTool.h"
+#include "toolbar.h"
 
 #include <stdio.h>
 #include <cstdio>
 #include <iostream>
 #include <chrono>
+
+void Editor::updateToolInput(ToolInput &input, int sX, int sY, int cX, int cY, int val, int rad, float blur)
+{
+  input.sX = sX;
+  input.sY = sY;
+  input.cX = cX;
+  input.cY = cY;
+  input.val = val;
+  input.rad = rad;
+  input.blur = blur;
+}
 
 void Editor::run()
 {
@@ -33,20 +45,22 @@ void Editor::run()
   std::cout
       << "\033[2J\033[H";
   renderer.render(canvas);
-  // incase i have dihmentia
-  Tool pencil(5, 0, true), eraser(5, 255, false); // the last property is the value change property
 
-  Toolbar toolbar({pencil, eraser});
+  ToolInput toolInput;
+  PaintTool pencil(0, true), eraser(255, false); // the last property is the value change property
+
+  Toolbar toolbar({&pencil, &eraser});
   toolbar.setTool(0);
-  Tool initialTool = toolbar.getTool();
-  int toolVal = initialTool.getVal();
-  canChange = initialTool.canChange();
+  Tool *initialTool = toolbar.getTool();
+  int toolVal = initialTool->getVal();
+  canChange = initialTool->canChange();
 
   // init cursor pos
   cX = 0.0, cY = 0.0;
 
   while (running)
   {
+    currTool = toolbar.getTool();
     IptEvent event;
     while (true)
     {
@@ -55,14 +69,18 @@ void Editor::run()
         break;
       canvasChanged = true;
       char key = event.key;
+
       // mouse inputs
       if (event.isMouse)
       { // js flashbacks nonono
+
         cX = event.x - 1;
         cY = event.y - 1;
         if (event.pressed)
         {
           drawing = true;
+          sX = cX;
+          sY = cY;
         }
         if (event.released)
         {
@@ -121,18 +139,11 @@ void Editor::run()
           if (toolbar.hasTool(idx))
           {
             toolbar.setTool(idx);
-            Tool tool = toolbar.getTool();
-
-            if (!tool.canChange())
-            {
-              toolVal = tool.getVal();
-              canChange = false;
-            }
-            else
-              canChange = true;
-
-            break;
+            currTool = toolbar.getTool();
+            toolVal = currTool->getVal();
+            canChange = currTool->canChange();
           }
+          break;
         }
 
         case 'q':
@@ -141,14 +152,20 @@ void Editor::run()
         }
       }
       if (drawing)
-        toolbar.getTool().draw(canvas, cX, cY, toolSize, toolVal, toolBlur);
+      {
+        updateToolInput(toolInput, sX, sY, cX, cY, toolVal, toolSize, toolBlur);
+        currTool->run(canvas, toolInput);
+      }
     }
     if (canvasChanged)
     {
       Canvas preview = canvas;
 
       if (!drawing)
-        toolbar.getTool().draw(preview, cX, cY, toolSize, toolVal, toolBlur);
+      {
+        updateToolInput(toolInput, cX, cY, cX, cY, toolVal, toolSize, toolBlur);
+        currTool->run(preview, toolInput);
+      }
       renderer.render(preview);
       std::cout << "\033[2K\r"
                 << "X: " << cX

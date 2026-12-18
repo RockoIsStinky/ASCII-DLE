@@ -1,19 +1,19 @@
 #pragma once
-#include "tool.h"
 #include <vector>
+#include "tool.h"
 
 class Toolbar
 {
 public:
-  Toolbar(std::vector<Tool> tools) : tools(tools) {}
+  Toolbar(std::vector<Tool *> tools);
+  int getIdx() const;
+  std::vector<Tool *> getTools() const;
+  bool hasTool(int idx) const;
+  Tool *getTool() const;
   void swapTool(int idx);
   void setTool(int idx);
-  bool hasTool(int idx) const;
-  std::vector<Tool> getTools() const;
-  Tool getTool() const;
-  int getIdx() const;
 
 private:
+  std::vector<Tool *> tools;
   int toolIdx = 0;
-  std::vector<Tool> tools;
 };

@@ -1,0 +1,10 @@
+#pragma once
+
+struct ToolInput
+{
+  int sX, sY;
+  int cX, cY;
+  int val;
+  int rad;
+  float blur;
+};

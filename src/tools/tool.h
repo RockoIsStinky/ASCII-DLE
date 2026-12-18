@@ -1,19 +1,15 @@
+
 #pragma once
 
-#include <cstdint>
 #include "canvas.h"
+#include "toolInput.h"
 
 class Tool
 {
 public:
-  Tool(int rad, int val = 0, bool valChange = true);
-  int getRad() const;
-  bool canChange() const;
-  uint8_t getVal() const;
-  void draw(Canvas &canvas, int x, int y, int rad, int val, float blur);
+  virtual ~Tool() = default;
+  virtual void run(Canvas &canvas, const ToolInput &input) = 0;
 
-private:
-  int rad;
-  bool valChange = false;
-  uint8_t val;
+  virtual int getVal() const = 0;
+  virtual bool canChange() const = 0;
 };
