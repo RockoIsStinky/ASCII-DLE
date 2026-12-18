@@ -4,8 +4,13 @@
 #include "input.h"
 #include "renderer.h"
 #include "canvas.h"
+
+// tool handlers
 #include "toolInput.h"
 #include "paintTool.h"
+#include "rectTool.h"
+
+// toolbar
 #include "toolbar.h"
 
 #include <stdio.h>
@@ -48,8 +53,9 @@ void Editor::run()
 
   ToolInput toolInput;
   PaintTool pencil(0, true), eraser(255, false); // the last property is the value change property
+  RectTool rectangle(0, true);
 
-  Toolbar toolbar({&pencil, &eraser});
+  Toolbar toolbar({&pencil, &eraser, &rectangle});
   toolbar.setTool(0);
   Tool *initialTool = toolbar.getTool();
   int toolVal = initialTool->getVal();
@@ -85,6 +91,8 @@ void Editor::run()
         if (event.released)
         {
           drawing = false;
+          updateToolInput(toolInput, sX, sY, cX, cY, toolVal, toolSize, toolBlur);
+          currTool->run(canvas, toolInput);
         }
 
         auto msSinceSpace = std::chrono::duration_cast<std::chrono::milliseconds>(
@@ -151,17 +159,21 @@ void Editor::run()
           break;
         }
       }
-      if (drawing)
-      {
-        updateToolInput(toolInput, sX, sY, cX, cY, toolVal, toolSize, toolBlur);
-        currTool->run(canvas, toolInput);
-      }
+      updateToolInput(toolInput, sX, sY, cX, cY, toolVal, toolSize, toolBlur);
     }
     if (canvasChanged)
     {
       Canvas preview = canvas;
+      if (currTool == &rectangle)
+      {
 
-      if (!drawing)
+        if (drawing)
+        {
+          updateToolInput(toolInput, sX, sY, cX, cY, toolVal, toolSize, toolBlur);
+          currTool->run(preview, toolInput);
+        }
+      }
+      else
       {
         updateToolInput(toolInput, cX, cY, cX, cY, toolVal, toolSize, toolBlur);
         currTool->run(preview, toolInput);
