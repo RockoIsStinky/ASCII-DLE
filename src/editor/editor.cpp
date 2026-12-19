@@ -167,11 +167,8 @@ void Editor::run()
       if (currTool == &rectangle)
       {
 
-        if (drawing)
-        {
-          updateToolInput(toolInput, sX, sY, cX, cY, toolVal, toolSize, toolBlur);
-          currTool->run(preview, toolInput);
-        }
+        updateToolInput(toolInput, (drawing) ? sX : (cX + 1), (drawing) ? sY : (cY + 1), cX, cY, toolVal, toolSize, toolBlur);
+        currTool->run(preview, toolInput);
       }
       else
       {
