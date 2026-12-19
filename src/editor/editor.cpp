@@ -91,6 +91,9 @@ void Editor::run()
         if (event.released)
         {
           drawing = false;
+        }
+        if (drawing && currTool != &rectangle)
+        {
           updateToolInput(toolInput, sX, sY, cX, cY, toolVal, toolSize, toolBlur);
           currTool->run(canvas, toolInput);
         }
