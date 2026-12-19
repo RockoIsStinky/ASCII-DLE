@@ -18,6 +18,10 @@
 #include <iostream>
 #include <chrono>
 
+#include <string>
+#include <sys/ioctl.h>
+#include <unistd.h>
+
 void Editor::updateToolInput(ToolInput &input, int sX, int sY, int cX, int cY, int val, int rad, float blur)
 {
   input.sX = sX;
@@ -29,15 +33,40 @@ void Editor::updateToolInput(ToolInput &input, int sX, int sY, int cX, int cY, i
   input.blur = blur;
 }
 
-void Editor::run()
+void Editor::setText(int r, int g, int b)
 {
+  std::cout << "\033[38;2;" << r << ";" << g << ";" << b << "m";
+}
 
-  int wPx = 150;
-  int hPx = 50;
-  Canvas canvas(wPx, hPx, 255);
+void Editor::setBackground(int r, int g, int b)
+{ // rgb oh nonono
+  winsize size{};
+  ioctl(STDOUT_FILENO, TIOCGWINSZ, &size);
+
+  std::cout << "\033[48;2;" << r << ";" << g << ";" << b << "m";
+  std::cout << "\033[2J\033[H";
+
+  for (int y = 0; y < size.ws_row; y++)
+  {
+    std::cout << std::string(size.ws_col - 1, ' ');
+    std::cout << "\033[E";
+  }
+
+  std::cout << "\033[H" << std::flush;
+}
+
+void Editor::run(const Config &config)
+{
+  // 150 x 50 default
+  Canvas canvas(config.w, config.h, 255);
+
   // components
   Renderer renderer;
   Input input;
+
+  // init background color
+  setBackground(config.bR, config.bG, config.bB);
+  setText(config.tR, config.tG, config.tB);
 
   toolSize = 3;
   toolBlur = 0.0f;
@@ -90,6 +119,13 @@ void Editor::run()
         }
         if (event.released)
         {
+          drawing = false;
+          if (currTool == &rectangle)
+          {
+            // draw when release
+            updateToolInput(toolInput, sX, sY, cX, cY, toolVal, toolSize, toolBlur);
+            currTool->run(canvas, toolInput);
+          }
           drawing = false;
         }
         if (drawing && currTool != &rectangle)
@@ -159,6 +195,7 @@ void Editor::run()
 
         case 'q':
           running = false;
+          std::cout << "\033[0m" << std::flush;
           break;
         }
       }

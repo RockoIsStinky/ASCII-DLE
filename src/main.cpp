@@ -1,8 +1,8 @@
-#include "editor.h"
+#include "CLI/cli.h"
 
-int main()
+int main(int argc, char *argv[])
 {
-  Editor editor;
-  editor.run();
+  CLI cli;
+  cli.run(argc, argv);
   return 0;
 }
