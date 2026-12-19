@@ -18,6 +18,12 @@ ASCII-DLE is a piece of shitty software made to run natively in your terminal (f
 2. `cd path/to/directory`
 3. `make run` *(make sure you have `make` and a C++ compiler installed)*
 
+# RANT
+Well, I got bored of JS, so I decided to make something cool. I've seen alot of ASCII Art on my page recently and so I made this as a way to just run away from JS back to C++ 
+<p align="center">
+  <img src="modernartwarning/blorbsblue.png" width=10000>
+</p>
+
 # TO-DO LIST THAT I WILL TOTALLY FILL OUT
 - [ ] File exporting 
 - [ ] Shape tools
