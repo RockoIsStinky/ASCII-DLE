@@ -8,8 +8,12 @@
 
 void Renderer::render(const Canvas &canvas) const
 {
-  const std::string ramp = "@B8#B%*oahkbdpqwmZO0QLCJUYXzcvunxrjft/\\|()1{}[]?-_+~<>i!lI;:,\"^`'. "; // brightness ramp, ascii shit
-  std::string frame;                                                                                // the ascii canvas
+  // brightness ramp, left is the brightest and right is the darkest
+  // there is alot of variation in letters and they kinda share the same brightness level? like () or B8, and that is js because I want more detail
+  // and the smaller the ramp is, the less detailed and plain it will be
+  const std::string ramp = "@B8#%*oahkbdpqwmZO0QLCJUYXzcvunxrjft/\\|()1{}[]?-_+~<>i!lI;:,\"^`'. ";
+  std::string frame; // the ascii canvas
+  // this will convert everything to ascii character based on each pixel's value (brightness)
   for (int y = 0; y < canvas.getSizeY(); y++)
   {
     for (int x = 0; x < canvas.getSizeX(); x++)

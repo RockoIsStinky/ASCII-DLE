@@ -1,5 +1,5 @@
 #include "toolbar.h"
-
+// self explanatory
 Toolbar::Toolbar(std::vector<Tool *> tools)
     : tools(tools), toolIdx(0)
 {
@@ -15,7 +15,7 @@ std::vector<Tool *> Toolbar::getTools() const
   return tools;
 }
 bool Toolbar::hasTool(int idx) const
-{
+{ 
   return idx >= 0 && idx < static_cast<int>(tools.size());
 }
 Tool *Toolbar::getTool() const

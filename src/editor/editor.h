@@ -1,9 +1,9 @@
 #include "tool.h"
-#include "../CLI/init.h"
+#include "../CLI/init.h" // for CLI initialization
 
 class Editor
 {
-public:
+public: // pog
   void run(const Config &config);
   void setText(int r, int g, int b);
   void setBackground(int r, int g, int b);
@@ -18,7 +18,7 @@ private:
 
   Tool *currTool = nullptr;
 
-  bool canvasChanged = false; // optimziation is my passion (larp)
+  bool canvasChanged = false; // for optimization
 
   int toolSize = 0;
   int cX = 0, cY = 0; // cursor X cursor Y
