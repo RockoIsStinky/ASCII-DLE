@@ -3,7 +3,7 @@ CXXFLAGS = -std=c++17 -Wall -Wextra
 INCLUDES = -Isrc/editor -Isrc/input -Isrc/rendering -Isrc/tools -Isrc/toolbar
 
 SOURCES = $(shell find src -name '*.cpp')
-TARGET = build/fartlington
+TARGET = build/ascii-dle
 
 all: $(TARGET)
 
@@ -14,7 +14,11 @@ $(TARGET): $(SOURCES)
 run: all
 	./$(TARGET)
 
+install: all
+	sudo mkdir -p /usr/local/bin
+	sudo ln -sf "$(CURDIR)/$(TARGET)" /usr/local/bin/ascii-dle
+
 clean:
 	rm -rf build
 
-.PHONY: all run clean
+.PHONY: all run install clean

@@ -15,9 +15,9 @@ void CLI::run(int argc, char *argv[])
 
   if (command == "help")
     help();
-  else if (command == "version")
+  else if (command == "ver")
     version();
-  else if (command == "init")
+  else if (command == "canvas")
   {
     Initializer initializer;
     Config config = initializer.parse(argc - 2, argv + 2);
@@ -29,9 +29,23 @@ void CLI::run(int argc, char *argv[])
 }
 void CLI::help()
 {
-  std::cout << "ASCII-DLE command help";
+  std::cout << "\nASCII-DLE - SHIITTY ASCII DOODLER: \n"
+  << "\nUSAGE:\n"
+  << "  asciidle [rows] [columns] [bgR] [bgG] [bgB] [textR] [textG] [textB] \n"
+  << "\nARGS:\n"
+  << "  [rows] Canvas width in characters (default: 150) \n"
+  << "  [columns] Canvas height in characters (default: 50) \n"
+  << "  [bgR, bgG, bgB] Background's RGB, HSV support coming soon^TM \n"
+  << "  [textR, textG, textB] Text's RGB, HSV Support Coming soon^tm \n"
+  << "\nOPTIONS: \n"
+  << "  help: Show this help message \n"
+  << "  ver: Show current version\n"
+  << "\nEXAMPLES: \n"
+  << "ascii-dle 150 50 20 90 255 255 255 255   150x50 Retro Blue Background & White Text Canvas\n"
+  << "ascii-dle 150 50 0 0 0 255 255 255   150x50 Pure Black N White\n"
+  << "canvas rows columns backgroundRed backgroundGreen backgroundBlue textRed textGreen textBlue \n\n"; 
 }
 void CLI::version()
 {
-  std::cout << "ASCII-DLE Alpha v0.0.5";
+  std::cout << "ASCII-DLE Alpha v0.0.53";
 }
