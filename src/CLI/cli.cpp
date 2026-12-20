@@ -8,7 +8,9 @@ void CLI::run(int argc, char *argv[])
 {
   if (argc == 1)
   {
-    std::cout << "better init coming soon, for now fill out all the parameters ples :D";
+    Config config;
+    Editor editor;
+    editor.run(config);
     return;
   }
   std::string command = argv[1];
@@ -24,26 +26,29 @@ void CLI::run(int argc, char *argv[])
     Editor editor;
     editor.run(config);
   }
-  else
-    std::cout << "unknown command: " << command << "\ntry ascii-dle help. \n";
+  else{
+    Initializer initializer;
+    Config config = initializer.parse(argc - 1, argv + 1);
+    Editor editor;
+    editor.run(config);
+  }
 }
 void CLI::help()
 {
   std::cout << "\nASCII-DLE - SHIITTY ASCII DOODLER: \n"
   << "\nUSAGE:\n"
   << "  asciidle [rows] [columns] [bgR] [bgG] [bgB] [textR] [textG] [textB] \n"
-  << "\nARGS:\n"
-  << "  [rows] Canvas width in characters (default: 150) \n"
-  << "  [columns] Canvas height in characters (default: 50) \n"
-  << "  [bgR, bgG, bgB] Background's RGB, HSV support coming soon^TM \n"
+  << "\nARGS (all optional):\n"
+  << "  [rows]                Canvas width in characters (default: 150) \n"
+  << "  [columns]             Canvas height in characters (default: 50) \n"
+  << "  [bgR, bgG, bgB]       Background's RGB, HSV support coming soon^TM \n"
   << "  [textR, textG, textB] Text's RGB, HSV Support Coming soon^tm \n"
   << "\nOPTIONS: \n"
-  << "  help: Show this help message \n"
-  << "  ver: Show current version\n"
+  << "  help:                 Show this help message \n"
+  << "  ver:                  Show current version\n"
   << "\nEXAMPLES: \n"
   << "ascii-dle 150 50 20 90 255 255 255 255   150x50 Retro Blue Background & White Text Canvas\n"
-  << "ascii-dle 150 50 0 0 0 255 255 255   150x50 Pure Black N White\n"
-  << "canvas rows columns backgroundRed backgroundGreen backgroundBlue textRed textGreen textBlue \n\n"; 
+  << "ascii-dle 150 50 0 0 0 255 255 255      150x50 Pure Black N White\n\n";
 }
 void CLI::version()
 {

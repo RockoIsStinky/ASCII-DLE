@@ -5,13 +5,14 @@ struct Config
   int w = 150;
   int h = 150;
 
-  int bR = 0;
-  int bG = 0;
-  int bB = 0;
+  // -1 = native theme colors WOOOOOOOO
+  int bR = -1;
+  int bG = -1;
+  int bB = -1;
 
-  int tR = 255;
-  int tG = 255;
-  int tB = 255;
+  int tR = -1;
+  int tG = -1;
+  int tB = -1;
 };
 
 class Initializer
