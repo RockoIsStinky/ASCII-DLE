@@ -42,7 +42,7 @@ void CLI::help()
   << "  [rows]                Canvas width in characters (default: 150) \n"
   << "  [columns]             Canvas height in characters (default: 50) \n"
   << "  [bgR, bgG, bgB]       Background's RGB, HSV support coming soon^TM \n"
-  << "  [textR, textG, textB] Text's RGB, HSV Support Coming soon^tm \n"
+  << "  [textR, textG, textB] Text's RGB, HSV Support Coming soon^TM \n"
   << "\nOPTIONS: \n"
   << "  help:                 Show this help message \n"
   << "  ver:                  Show current version\n"
