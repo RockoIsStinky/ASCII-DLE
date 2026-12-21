@@ -17,6 +17,7 @@
 #include <stdio.h>
 #include <cstdio>
 #include <iostream>
+#include <fstream>
 #include <chrono>
 
 #include <string>
@@ -45,6 +46,16 @@ void Editor::setBackground(int r, int g, int b) {
             << "\033[2J"
             << "\033[H"
             << std::flush;
+}
+
+void Editor::saveDrawing(const Renderer &renderer, const Canvas &canvas, const Config& config){
+  std::string saveStr = renderer.getFrame(canvas);
+  std::ofstream outFile(config.outputPath);
+  if (!outFile.is_open()){
+    std::cerr << "error: could not create file :(\n";
+  }
+  outFile << saveStr;
+  outFile.close();
 }
 
 void Editor::run(const Config &config)
@@ -95,6 +106,10 @@ void Editor::run(const Config &config)
     while (true) // the main loop for everything
     {
       event = input.getIpt();
+      if (event.key == 19){
+        saveDrawing(renderer, canvas, config);
+        break;
+      }
       if (event.key == 0 && !event.isMouse)
         break;
       canvasChanged = true;

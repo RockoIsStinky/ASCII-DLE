@@ -1,6 +1,7 @@
 #pragma once
 #include <cstdint>
 #include <vector>
+#include <string>
 
 class Canvas
 {
@@ -13,6 +14,7 @@ public:
   int getSizeY() const;
   uint8_t getPx(int x, int y) const;
   bool inCanvas(int x, int y) const;
+
 
   // SETTERS
   void setPx(int x, int y, uint8_t val);

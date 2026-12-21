@@ -1,4 +1,6 @@
 #include "tool.h"
+#include "canvas.h"
+#include "renderer.h"
 #include "../CLI/init.h" // for CLI initialization
 
 class Editor
@@ -8,6 +10,7 @@ public: // pog
   void setText(int r, int g, int b);
   void setBackground(int r, int g, int b);
   void updateToolInput(ToolInput &input, int sX, int sY, int cX, int cY, int val, int rad, float blur);
+  void saveDrawing(const Renderer &renderer, const Canvas &canvas, const Config &config);
 
 private:
   float toolBlur = 0.0f;

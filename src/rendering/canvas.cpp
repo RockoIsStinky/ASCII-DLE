@@ -1,6 +1,7 @@
 #include "canvas.h"
 
 #include <algorithm>
+#include <string>
 
 Canvas::Canvas(int sizeX, int sizeY, uint8_t initVal) : w(sizeX), h(sizeY)
 { // resize the canvas matrix to w & h
@@ -21,6 +22,7 @@ uint8_t Canvas::getPx(int x, int y) const
 {
   return pixels[y][x];
 }
+
 
 // setters
 void Canvas::setPx(int x, int y, uint8_t val)

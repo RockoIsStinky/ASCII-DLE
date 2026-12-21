@@ -1,4 +1,5 @@
 #pragma once
+#include <string>
 
 struct Config
 {
@@ -13,6 +14,8 @@ struct Config
   int tR = -1;
   int tG = -1;
   int tB = -1;
+
+  std::string outputPath = "";
 };
 
 class Initializer
