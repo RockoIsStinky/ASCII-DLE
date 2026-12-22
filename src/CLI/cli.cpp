@@ -6,16 +6,21 @@
 
 void CLI::run(int argc, char *argv[])
 {
-  
-  if (argc >= 2){
+
+  if (argc >= 2)
+  {
     std::string command = argv[1];
-    if (command == "help"){
+    if (command == "help")
+    {
       help();
       return;
-    }else if (command == "ver"){
+    }
+    else if (command == "ver")
+    {
       version();
       return;
-    }else if (command == "canvas")
+    }
+    else if (command == "canvas")
     {
       Initializer initializer;
       Config config = initializer.parse(argc - 2, argv + 2);
@@ -32,21 +37,23 @@ void CLI::run(int argc, char *argv[])
 void CLI::help()
 {
   std::cout << "\nASCII-DLE - SHIITTY ASCII DOODLER: \n"
-  << "\nUSAGE:\n"
-  << "  asciidle canvas [rows] [columns] [bgR] [bgG] [bgB] [textR] [textG] [textB] \n"
-  << "\nARGS (all optional):\n"
-  << "  [rows]                Canvas width in characters (default: 150) \n"
-  << "  [columns]             Canvas height in characters (default: 50) \n"
-  << "  [bgR, bgG, bgB]       Background's RGB, HSV support coming soon^TM \n"
-  << "  [textR, textG, textB] Text's RGB, HSV Support Coming soon^TM \n"
-  << "\nOPTIONS: \n"
-  << "  help:                 Show this help message \n"
-  << "  ver:                  Show current version\n"
-  << "\nEXAMPLES: \n"
-  << "ascii-dle canvas 150 50 20 90 255 255 255 255   150x50 Retro Blue Background & White Text Canvas\n"
-  << "ascii-dle canvas 150 50 0 0 0 255 255 255      150x50 Pure Black N White\n\n";
+            << "\nUSAGE:\n"
+            << "  asciidle canvas [rows] [columns] | [bgR] [bgG] [bgB] [textR] [textG] [textB] | path/to/savefile.txt \n"
+            << "\nARGS (all optional):\n"
+            << "  [rows]                Canvas width in characters (default: 150) \n"
+            << "  [columns]             Canvas height in characters (default: 50) \n"
+            << "  [bgR, bgG, bgB]       Background's RGB, HSV support coming soon^TM \n"
+            << "  [textR, textG, textB] Text's RGB, HSV Support Coming soon^TM \n"
+            << "\nOPTIONS: \n"
+            << "  help:                 Show this help message \n"
+            << "  ver:                  Show current version\n"
+            << "\nEXAMPLES: \n"
+            << "ascii-dle canvas 150 50 20 90 255 255 255 255 retro.txt  150x50 Retro Blue Background & White Text Canvas\n"
+            << "ascii-dle canvas 150 50 0 0 0 255 255 255 noir.txt       150x50 Pure Black N White\n"
+            << "ascii-dle canvas 300 10                                  300x10 Wide Canvas with default terminal colors\n"
+            << "ascii-dle canvas 50 50 smoll.txt                         50x50 Small Canvas with default terminal colors\n\n";
 }
 void CLI::version()
 {
-  std::cout << "ASCII-DLE Alpha v0.0.53";
+  std::cout << "ASCII-DLE Alpha v0.0.54";
 }

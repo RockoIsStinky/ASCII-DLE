@@ -6,6 +6,7 @@
 #include <string>
 #include <iostream>
 
+// clank
 const std::string ramp = "@B8#%*oahkbdpqwmZO0QLCJUYXzcvunxrjft/\\|()1{}[]?-_+~<>i!lI;:,\"^`'. ";
 
 void Renderer::render(const Canvas &canvas) const
@@ -29,9 +30,9 @@ void Renderer::render(const Canvas &canvas) const
   std::cout << "\033[H" << frame << std::flush;
 }
 
-
-std::string Renderer::getFrame(const Canvas &canvas) const{ // its just the code above but returned the frame
-  std::string frame; 
+std::string Renderer::getFrame(const Canvas &canvas) const
+{ // its just the code above but returned the frame
+  std::string frame;
   for (int y = 0; y < canvas.getSizeY(); y++)
   {
     for (int x = 0; x < canvas.getSizeX(); x++)
