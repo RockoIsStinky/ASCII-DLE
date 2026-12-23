@@ -111,7 +111,8 @@ void Editor::run(const Config &config)
       event = input.getIpt();
       if (event.key == 19)
       {
-        saveDrawing(renderer, canvas, config);
+        if (config.outputPath.size() > 4) // 4 because .txt
+          saveDrawing(renderer, canvas, config);
         break;
       }
       if (event.key == 0 && !event.isMouse)
@@ -223,14 +224,12 @@ void Editor::run(const Config &config)
       }
       // some larp information
       renderer.render(preview);
-      std::cout << "\033[2K\r\n"
-                << "PRESS Q:  QUIT | CTRL + S: WRITE TO FILE || "
-                << "X: " << cX
-                << " Y: " << cY
-                << " | size: " << toolSize
-                << " | blur: " << toolBlur
-                << " | val: " << toolVal
-
+      std::cout << "\r\033[2K"
+                << "\033[30;107m Q \033[0m QUIT | "
+                << "\033[30;107m ^S \033[0m WRITE TO FILE"
+                << " || \033[30;107m Size \033[0m " << toolSize
+                << " | \033[30;107m Blur \033[0m " << toolBlur
+                << " | \033[30;107m Brightness \033[0m " << toolVal
                 << std::flush;
       canvasChanged = false; // optimization
     }
