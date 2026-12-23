@@ -24,8 +24,13 @@ Config Initializer::parse(int argc, char *argv[])
   { // only 3 possible cases
     if (argc >= 3)
     {
-      config.w = std::stoi(argv[0]);
-      config.h = std::stoi(argv[1]);
+      if (std::string_view(argv[0]) == "max" || std::string_view(argv[1]) == "max")
+        (std::string_view(argv[0]) == "max") ? config.w = columns : config.h = rows;
+      else
+      {
+        config.w = std::stoi(argv[0]);
+        config.h = std::stoi(argv[1]);
+      }
       if (!inTerminal(config.w, config.h))
       {
         std::cerr << "canvas size too big, current max capacity: " << columns << ", " << rows << '\n';
