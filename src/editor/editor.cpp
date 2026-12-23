@@ -41,17 +41,20 @@ void Editor::setText(int r, int g, int b)
   std::cout << "\033[38;2;" << r << ";" << g << ";" << b << "m";
 }
 
-void Editor::setBackground(int r, int g, int b) {
+void Editor::setBackground(int r, int g, int b)
+{
   std::cout << "\033[48;2;" << r << ";" << g << ";" << b << "m"
             << "\033[2J"
             << "\033[H"
             << std::flush;
 }
 
-void Editor::saveDrawing(const Renderer &renderer, const Canvas &canvas, const Config& config){
+void Editor::saveDrawing(const Renderer &renderer, const Canvas &canvas, const Config &config)
+{
   std::string saveStr = renderer.getFrame(canvas);
   std::ofstream outFile(config.outputPath);
-  if (!outFile.is_open()){
+  if (!outFile.is_open())
+  {
     std::cerr << "error: could not create file :(\n";
   }
   outFile << saveStr;
@@ -88,7 +91,7 @@ void Editor::run(const Config &config)
   renderer.render(canvas);
 
   // TOOLS
-  ToolInput toolInput; 
+  ToolInput toolInput;
   PaintTool pencil(0, true), eraser(255, false); // the last property is the value change property
   RectTool rectangle(0, true);
 
@@ -100,13 +103,14 @@ void Editor::run(const Config &config)
   canChange = initialTool->canChange();
 
   while (running)
-  { 
+  {
     currTool = toolbar.getTool();
     IptEvent event;
     while (true) // the main loop for everything
     {
       event = input.getIpt();
-      if (event.key == 19){
+      if (event.key == 19)
+      {
         saveDrawing(renderer, canvas, config);
         break;
       }
@@ -176,7 +180,7 @@ void Editor::run(const Config &config)
       else
       {
         switch (key)
-        { 
+        {
         case ' ':
           lastSpaceTime = Clock::now();
           break;
@@ -196,10 +200,10 @@ void Editor::run(const Config &config)
 
         case 'q': // quit, this will also prevent from the terminal being flooded with mouse inputs
           running = false;
-          std::cout << "\033[?1049l" << std::flush; 
+          std::cout << "\033[?1049l" << std::flush;
           break;
         }
-      } 
+      }
       updateToolInput(toolInput, sX, sY, cX, cY, toolVal, toolSize, toolBlur);
     }
     if (canvasChanged)
@@ -219,14 +223,14 @@ void Editor::run(const Config &config)
       }
       // some larp information
       renderer.render(preview);
-      std::cout << "\033[2K\r\n" 
-                << "PRESS Q TO QUIT ||"
+      std::cout << "\033[2K\r\n"
+                << "PRESS Q:  QUIT | CTRL + S: WRITE TO FILE || "
                 << "X: " << cX
                 << " Y: " << cY
                 << " | size: " << toolSize
                 << " | blur: " << toolBlur
                 << " | val: " << toolVal
-                
+
                 << std::flush;
       canvasChanged = false; // optimization
     }
