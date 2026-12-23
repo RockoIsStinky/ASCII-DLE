@@ -24,14 +24,14 @@ Config Initializer::parse(int argc, char *argv[])
   { // only 3 possible cases
     if (argc >= 3)
     {
-      if (std::string_view(argv[0]) == "max" || std::string_view(argv[1]) == "max")
-        (std::string_view(argv[0]) == "max") ? config.w = columns : config.h = rows;
-      else
-      {
-        config.w = std::stoi(argv[0]);
-        config.h = std::stoi(argv[1]);
-      }
-      if (!inTerminal(config.w, config.h))
+      getSize();
+      std::string_view w_arg(argv[0]);
+      std::string_view h_arg(argv[1]);
+
+      config.w = (w_arg == "max") ? columns : std::stoi(std::string(w_arg));
+      config.h = (h_arg == "max") ? rows : std::stoi(std::string(h_arg));
+
+      if (config.w > columns || config.h > rows)
       {
         std::cerr << "canvas size too big, current max capacity: " << columns << ", " << rows << '\n';
         std::exit(1);
@@ -59,7 +59,7 @@ Config Initializer::parse(int argc, char *argv[])
   return config;
 }
 
-bool Initializer::inTerminal(int w, int h)
+void Initializer::getSize()
 {
 #ifdef _WIN32
   CONSOLE_SCREEN_BUFFER_INFO info;
@@ -77,5 +77,4 @@ bool Initializer::inTerminal(int w, int h)
     rows = ws.ws_row - 5;
   }
 #endif
-  return w <= columns && h <= rows;
 }

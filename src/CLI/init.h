@@ -22,5 +22,5 @@ class Initializer
 {
 public:
   Config parse(int argc, char *argv[]);
-  bool inTerminal(int w, int h);
+  void getSize();
 };
