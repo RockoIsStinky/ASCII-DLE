@@ -15,8 +15,8 @@ ASCII-DLE is a piece of shitty software made to run natively in your terminal (f
 
 # INSTALLATION 
 1. `git clone https://github.com/RockoIsStinky/ASCII-DLE.git`
-2. `cd path/to/directory`
-3. `make run` *(make sure you have `make` and a C++ compiler installed)*
+2. `cd path/to/ASCII-DLE`
+3. `ascii-dle help` <- this should get you started
 
 # RANT
 Well, I got bored of JS, so I decided to make something cool. I've seen alot of ASCII Art on my page recently and so I made this as a way to just run away from JS back to C++ 
