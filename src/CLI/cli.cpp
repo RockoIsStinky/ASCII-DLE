@@ -60,5 +60,5 @@ void CLI::help()
 }
 void CLI::version()
 {
-  std::cout << "ASCII-DLE Alpha v0.0.54";
+  std::cout << "ASCII-DLE Alpha v0.0.58";
 }
