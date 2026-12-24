@@ -269,7 +269,7 @@ void Editor::run(Config &config)
                   << "\033[30;107m Q \033[0m QUIT | "
                   << "\033[30;107m ^S \033[0m WRITE TO FILE"
                   << " || \033[30;107m Size \033[0m " << toolSize
-                  << " | \033[30;107m Blur \033[0m " << toolBlur
+                  << " | \033[30;107m Softness \033[0m " << toolBlur
                   << " | \033[30;107m Value \033[0m " << toolVal
                   << std::flush;
         canvasChanged = false; // optimization
