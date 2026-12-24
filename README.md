@@ -25,7 +25,9 @@ Well, I got bored of JS, so I decided to make something cool. I've seen alot of 
 </p>
 
 # TO-DO LIST THAT I WILL TOTALLY FILL OUT
-- [ ] File exporting 
-- [ ] Shape tools
-- [ ] UI
+- [X] File exporting 
+- [X] Shape tools - RECT
+- [X] UI
+- [ ] DRAW DIDI CAMEL
+- [ ] CTRL-Z
 - [ ] Fill
