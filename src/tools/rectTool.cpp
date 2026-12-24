@@ -9,5 +9,5 @@ RectTool::RectTool(uint8_t val, bool changeable)
 
 void RectTool::run(Canvas &canvas, const ToolInput &input)
 {
-  canvas.setArea(input.sX, input.sY, input.cX, input.cY, val);
+  canvas.setArea(input.sX, input.sY, input.cX, input.cY, input.val);
 }
