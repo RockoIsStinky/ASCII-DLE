@@ -27,6 +27,24 @@
 
 #include <readline/readline.h>
 
+// making variables global so no passes are needed
+Renderer renderer;
+Input input;
+
+// TOOLS
+ToolInput toolInput;
+PaintTool pencil(0, true), eraser(255, false); // the last property is the value change property
+RectTool rectangle(0, true);
+// TOOLBAR
+Toolbar toolbar({&pencil, &eraser, &rectangle});
+
+Tool *initialTool = toolbar.getTool();
+int toolVal = initialTool->getVal();
+
+// for holding detection
+using Clock = std::chrono::steady_clock;
+auto lastSpaceTime = Clock::now() - std::chrono::seconds(10);
+
 void Editor::updateToolInput(ToolInput &input, int sX, int sY, int cX, int cY, int val, int rad, float blur)
 { // this is just a helper function so i dont have to do this everytime i wanna update
   input.sX = sX;
@@ -37,20 +55,17 @@ void Editor::updateToolInput(ToolInput &input, int sX, int sY, int cX, int cY, i
   input.rad = rad;
   input.blur = blur;
 }
-
 // rgb gives me direct conversion, although i would prefer hsv
 void Editor::setText(int r, int g, int b)
 { // color setters go brrr
   std::cout << "\033[38;2;" << r << ";" << g << ";" << b << "m";
 }
-
 void Editor::setBackground(int r, int g, int b)
 {
   char buf[32];
   snprintf(buf, sizeof(buf), "\033]11;rgb:%02x/%02x/%02x\007", r, g, b);
   std::cout << buf << "\033[2J\033[H" << std::flush;
 }
-
 void Editor::saveDrawing(const Renderer &renderer, const Canvas &canvas, Config &config)
 {
   std::string saveStr = renderer.getFrame(canvas);
@@ -94,84 +109,124 @@ void Editor::promptSave(const Renderer &renderer, const Canvas &canvas, Config &
     saveDrawing(renderer, canvas, config);
   }
 }
+IptEvent Editor::getControls()
+{
+  IptEvent event = ::input.getIpt();
+  canvasChanged = true;
+  char key = event.key;
+
+  // mouse inputs
+  if (event.isMouse)
+  { // js flashbacks nonono
+
+    cX = event.x - 1;
+    cY = event.y - 1;
+    if (event.pressed)
+    { // update the cursor pos
+      drawing = true;
+      sX = cX;
+      sY = cY;
+    }
+
+    // space holding detection, its for chaninging the brush's value
+    auto msSinceSpace = std::chrono::duration_cast<std::chrono::milliseconds>(
+                            Clock::now() - lastSpaceTime)
+                            .count();
+    bool spaceHeld = (msSinceSpace < 600);
+    if (spaceHeld)
+    {
+      if (canChange) // erasers cant change value lol
+        toolVal -= event.scrollY * 10;
+      if (toolVal < 0)
+        toolVal = 0;
+      if (toolVal > 255)
+        toolVal = 255;
+    }
+    else
+    {
+      toolSize += event.scrollY;
+      if (toolSize < 1)
+        toolSize = 1;
+    }
+
+    toolBlur += event.scrollX / 10.0f;
+    if (toolBlur < 0.0f)
+      toolBlur = 0.0;
+    else if (toolBlur > 10.0f)
+      toolBlur = 10.0;
+  }
+  else
+  {
+    switch (key)
+    {
+    case ' ':
+      lastSpaceTime = Clock::now();
+      break;
+
+    case '1' ... '9':
+    {
+      int idx = key - '1'; // convert to int
+      if (toolbar.hasTool(idx))
+      {
+        toolbar.setTool(idx);
+        currTool = toolbar.getTool();
+        toolVal = currTool->getVal();
+        canChange = currTool->canChange();
+      }
+      break;
+    }
+
+    case 'q': // quit, this will also prevent from the terminal being flooded with mouse inputs
+      running = false;
+      std::cout << "\033[?1049l" << std::flush;
+      break;
+    }
+  }
+  updateToolInput(toolInput, sX, sY, cX, cY, toolVal, toolSize, toolBlur);
+  return event;
+}
 
 void Editor::run(Config &config)
 {
+  // Starter configs;
+  toolbar.setTool(0);
+  canChange = initialTool->canChange();
   // 150 x 50 default
   Canvas canvas(config.w, config.h, 255);
-
-  // components
-  Renderer renderer;
-  Input input;
-
   // init background color
   setBackground(config.bR, config.bG, config.bB);
   setText(config.tR, config.tG, config.tB);
-
   // set my variables so everything wont get messed up once loop starts
   toolSize = 3;
   toolBlur = 0.0f;
   running = true;
   drawing = false;
-
-  // for holding detection
-  using Clock = std::chrono::steady_clock;
-  auto lastSpaceTime = Clock::now() - std::chrono::seconds(10);
-
   // erases the display and move the cursor to the start position
   // ansi magic
   std::cout
       << "\033[2J\033[H";
   renderer.render(canvas);
 
-  // TOOLS
-  ToolInput toolInput;
-  PaintTool pencil(0, true), eraser(255, false); // the last property is the value change property
-  RectTool rectangle(0, true);
-
-  // TOOLBAR
-  Toolbar toolbar({&pencil, &eraser, &rectangle});
-  toolbar.setTool(0);
-  Tool *initialTool = toolbar.getTool();
-  int toolVal = initialTool->getVal();
-  canChange = initialTool->canChange();
-
   while (running)
   {
     currTool = toolbar.getTool();
-    IptEvent event;
+    IptEvent ev;
     while (true) // the main loop for everything
     {
+      ev = getControls();
       if (paused)
         break;
-      event = input.getIpt();
-      if (event.key == 19)
+      if (ev.key == 19)
       {
-        if (config.outputPath.size() > 4) // 4 because .txt
-          saveDrawing(renderer, canvas, config);
-        else
-          promptSave(renderer, canvas, config, input);
-
+        (config.outputPath.size() > 4) ? saveDrawing(renderer, canvas, config) : promptSave(renderer, canvas, config, input);
         break;
       }
-      if (event.key == 0 && !event.isMouse)
+      if (ev.key == 0 && !ev.isMouse)
         break;
       canvasChanged = true;
-      char key = event.key;
-
-      // mouse inputs
-      if (event.isMouse)
-      { // js flashbacks nonono
-
-        cX = event.x - 1;
-        cY = event.y - 1;
-        if (event.pressed)
-        {
-          drawing = true;
-          sX = cX;
-          sY = cY;
-        }
-        if (event.released)
+      if (ev.isMouse)
+      {
+        if (ev.released)
         {
           drawing = false;
           if (currTool == &rectangle)
@@ -181,7 +236,6 @@ void Editor::run(Config &config)
             updateToolInput(toolInput, sX, sY, cX, cY, toolVal, toolSize, toolBlur);
             currTool->run(canvas, toolInput);
           }
-          drawing = false;
         }
         // rectanglephobic :O :O :O :O
         if (drawing && currTool != &rectangle)
@@ -189,81 +243,23 @@ void Editor::run(Config &config)
           updateToolInput(toolInput, sX, sY, cX, cY, toolVal, toolSize, toolBlur);
           currTool->run(canvas, toolInput);
         }
-
-        // space holding detection, its for chaninging the brush's value
-        auto msSinceSpace = std::chrono::duration_cast<std::chrono::milliseconds>(
-                                Clock::now() - lastSpaceTime)
-                                .count();
-        bool spaceHeld = (msSinceSpace < 600);
-        if (spaceHeld)
+      }
+      if (canvasChanged)
+      {
+        Canvas preview = canvas;
+        // only refreshes when the canvas changed, that's why u cant see ur cursor at the start
+        if (currTool == &rectangle)
         {
-          if (canChange) // erasers cant change value lol
-            toolVal -= event.scrollY * 10;
-          if (toolVal < 0)
-            toolVal = 0;
-          if (toolVal > 255)
-            toolVal = 255;
+
+          updateToolInput(toolInput, (drawing) ? sX : (cX + 1), (drawing) ? sY : (cY + 1), cX, cY, toolVal, toolSize, toolBlur);
+          currTool->run(preview, toolInput);
         }
         else
         {
-          toolSize += event.scrollY;
-          if (toolSize < 1)
-            toolSize = 1;
+          updateToolInput(toolInput, cX, cY, cX, cY, toolVal, toolSize, toolBlur);
+          currTool->run(preview, toolInput);
         }
-
-        toolBlur += event.scrollX / 10.0f;
-        if (toolBlur < 0.0f)
-          toolBlur = 0.0;
-        else if (toolBlur > 10.0f)
-          toolBlur = 10.0;
-      }
-      else
-      {
-        switch (key)
-        {
-        case ' ':
-          lastSpaceTime = Clock::now();
-          break;
-
-        case '1' ... '9':
-        {
-          int idx = key - '1'; // convert to int
-          if (toolbar.hasTool(idx))
-          {
-            toolbar.setTool(idx);
-            currTool = toolbar.getTool();
-            toolVal = currTool->getVal();
-            canChange = currTool->canChange();
-          }
-          break;
-        }
-
-        case 'q': // quit, this will also prevent from the terminal being flooded with mouse inputs
-          running = false;
-          std::cout << "\033[?1049l" << std::flush;
-          break;
-        }
-      }
-      updateToolInput(toolInput, sX, sY, cX, cY, toolVal, toolSize, toolBlur);
-    }
-    if (canvasChanged)
-    {
-      // only refreshes when the canvas changed, that's why u cant see ur cursor at the start
-      Canvas preview = canvas;
-      if (currTool == &rectangle)
-      {
-
-        updateToolInput(toolInput, (drawing) ? sX : (cX + 1), (drawing) ? sY : (cY + 1), cX, cY, toolVal, toolSize, toolBlur);
-        currTool->run(preview, toolInput);
-      }
-      else
-      {
-        updateToolInput(toolInput, cX, cY, cX, cY, toolVal, toolSize, toolBlur);
-        currTool->run(preview, toolInput);
-      }
-      // some larp information
-      if (!paused)
-      {
+        // some larp information
         renderer.render(preview);
         std::cout << "\r\033[2K"
                   << "\033[30;107m Q \033[0m QUIT | "

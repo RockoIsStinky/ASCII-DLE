@@ -13,8 +13,11 @@ public: // pog
   void updateToolInput(ToolInput &input, int sX, int sY, int cX, int cY, int val, int rad, float blur);
   void saveDrawing(const Renderer &renderer, const Canvas &canvas, Config &config);
   void promptSave(const Renderer &renderer, const Canvas &canvas, Config &config, Input &input);
+  IptEvent getControls();
 
 private:
+  int toolSize = 0;
+  int toolVal = 0;
   float toolBlur = 0.0f;
 
   bool paused = false;
@@ -27,7 +30,6 @@ private:
 
   bool canvasChanged = false; // for optimization
 
-  int toolSize = 0;
   int cX = 0, cY = 0; // cursor X cursor Y
   int sX = 0, sY = 0; // start X start Y
 };
