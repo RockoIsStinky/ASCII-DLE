@@ -66,7 +66,7 @@ void Editor::setBackground(int r, int g, int b)
   snprintf(buf, sizeof(buf), "\033]11;rgb:%02x/%02x/%02x\007", r, g, b);
   std::cout << buf << "\033[2J\033[H" << std::flush;
 }
-void Editor::saveDrawing(const Renderer &renderer, const Canvas &canvas, Config &config)
+void Editor::saveDrawing(const Canvas &canvas, Config &config)
 {
   std::string saveStr = renderer.getFrame(canvas);
   std::ofstream outFile(config.outputPath);
@@ -77,36 +77,40 @@ void Editor::saveDrawing(const Renderer &renderer, const Canvas &canvas, Config 
   outFile << saveStr;
   outFile.close();
 }
-void Editor::promptSave(const Renderer &renderer, const Canvas &canvas, Config &config, Input &input)
+void Editor::promptSave(const Canvas &canvas, Config &config)
 {
   paused = true;
   std::string path;
 
-  // all the ansi is to stop the mouse tracking(3l and 6l)
-  std::cout << "\033[?1003l"
-            << "\033[?1006l"
-            << std::flush;
   input.disableRaw(); // so we can navigate n input normally
-  std::cout << "\033[?25hEnter file path: " << std::flush;
 
-  char *rawPath = readline("Enter file path: ");
+  setText(config.tR, config.tG, config.tB);
+
+  // all the ansi is to stop the mouse tracking(3l and 6l) and show cursor
+  std::cout << "\r\033[2K"
+            << "\033[?1003l"
+            << "\033[?1006l"
+            << "\033[?25h"
+            << std::flush;
+
+  char *rawPath = readline("\033[107m Enter file path: \033[49m ");
   if (rawPath)
   {
     path = rawPath;
-    free(rawPath); // de allocate memory, recommended by clanker
+    free(rawPath);
   }
-
   input.enableRaw(); // get the input
 
   std::cout << "\033[?1003h"
             << "\033[?1006h"
             << "\033[?25l"
             << std::flush;
+
   paused = false; // resets the pausing
   if (!path.empty())
   {
     config.outputPath = path;
-    saveDrawing(renderer, canvas, config);
+    saveDrawing(canvas, config);
   }
 }
 IptEvent Editor::getControls()
@@ -218,7 +222,7 @@ void Editor::run(Config &config)
         break;
       if (ev.key == 19)
       {
-        (config.outputPath.size() > 4) ? saveDrawing(renderer, canvas, config) : promptSave(renderer, canvas, config, input);
+        (config.outputPath.size() > 4) ? saveDrawing(canvas, config) : promptSave(canvas, config);
         break;
       }
       if (ev.key == 0 && !ev.isMouse)
@@ -266,7 +270,7 @@ void Editor::run(Config &config)
                   << "\033[30;107m ^S \033[0m WRITE TO FILE"
                   << " || \033[30;107m Size \033[0m " << toolSize
                   << " | \033[30;107m Blur \033[0m " << toolBlur
-                  << " | \033[30;107m Brightness \033[0m " << toolVal
+                  << " | \033[30;107m Value \033[0m " << toolVal
                   << std::flush;
         canvasChanged = false; // optimization
       }

@@ -11,8 +11,8 @@ public: // pog
   void setText(int r, int g, int b);
   void setBackground(int r, int g, int b);
   void updateToolInput(ToolInput &input, int sX, int sY, int cX, int cY, int val, int rad, float blur);
-  void saveDrawing(const Renderer &renderer, const Canvas &canvas, Config &config);
-  void promptSave(const Renderer &renderer, const Canvas &canvas, Config &config, Input &input);
+  void saveDrawing(const Canvas &canvas, Config &config);
+  void promptSave(const Canvas &canvas, Config &config);
   IptEvent getControls();
 
 private:
