@@ -21,9 +21,13 @@ public:
   ~Input(); // im larping i have no idea what this does
 
   IptEvent getIpt();
+  void disableRaw();
+  void enableRaw();
 
 private:
   termios settings;
+  termios raw;
+
   char rawBuffer[1024];
   int bufferLen = 0;
   int bufferPos = 0;

@@ -16,6 +16,7 @@
 // needed libs
 #include <stdio.h>
 #include <cstdio>
+#include <cstdlib>
 #include <iostream>
 #include <fstream>
 #include <chrono>
@@ -23,6 +24,8 @@
 #include <string>
 #include <sys/ioctl.h>
 #include <unistd.h>
+
+#include <readline/readline.h>
 
 void Editor::updateToolInput(ToolInput &input, int sX, int sY, int cX, int cY, int val, int rad, float blur)
 { // this is just a helper function so i dont have to do this everytime i wanna update
@@ -63,73 +66,30 @@ void Editor::promptSave(const Renderer &renderer, const Canvas &canvas, Config &
 {
   paused = true;
   std::string path;
-  size_t cursor = 0; // cursor pos for arrow nav
 
-  auto redraw = [&]()
+  // all the ansi is to stop the mouse tracking(3l and 6l)
+  std::cout << "\033[?1003l"
+            << "\033[?1006l"
+            << std::flush;
+  input.disableRaw(); // so we can navigate n input normally
+  std::cout << "\033[?25hEnter file path: " << std::flush;
+
+  char *rawPath = readline("Enter file path: ");
+  if (rawPath)
   {
-    std::cout << "\r\033[2K\033[?25h"
-              << "\033[30;107m SAVE \033[0m Enter file path: " << path;
-    size_t back = path.size() - cursor;
-    if (back > 0)
-      std::cout << "\033[" << back << "D"; // move terminal cursor
-    std::cout << std::flush;
-  };
-
-  redraw();
-
-  while (true)
-  {
-    IptEvent ev = input.getIpt();
-    if (ev.isMouse || ev.key == 0)
-      continue;
-    if (ev.key == '\r' || ev.key == '\n') // entering creates a new lien so
-      break;
-    else if (ev.key == 27)
-    { // esc
-      IptEvent next = input.getIpt();
-      if (next.key == '[')
-      {
-        IptEvent dir = input.getIpt();
-        if (dir.key == 'D' && cursor > 0)
-        {
-          cursor--;
-          redraw();
-        } // left arrow
-        else if (dir.key == 'C' && cursor < path.size())
-        {
-          cursor++;
-          redraw();
-        } // right arrow
-        else
-        {
-          while (input.getIpt().key != 0)
-          {
-          }
-        } // ignore other sequence
-        continue;
-      }
-      path.clear(); // standalone esc
-      break;
-    }
-    else if ((ev.key == 127 || ev.key == 8) && cursor > 0)
-    {
-      path.erase(cursor - 1, 1);
-      cursor--;
-      redraw();
-    }
-    else if (ev.key >= 32 && ev.key <= 126)
-    {
-      path.insert(cursor, 1, ev.key);
-      cursor++;
-      redraw();
-    }
+    path = rawPath;
+    free(rawPath); // de allocate memory, recommended by clanker
   }
-  std::cout << "\033[?25l" << std::flush;
-  paused = false;
-  canvasChanged = true; // updates
 
+  input.enableRaw(); // get the input
+
+  std::cout << "\033[?1003h"
+            << "\033[?1006h"
+            << "\033[?25l"
+            << std::flush;
+  paused = false; // resets the pausing
   if (!path.empty())
-  { // didy sus
+  {
     config.outputPath = path;
     saveDrawing(renderer, canvas, config);
   }
@@ -182,6 +142,8 @@ void Editor::run(Config &config)
     IptEvent event;
     while (true) // the main loop for everything
     {
+      if (paused)
+        break;
       event = input.getIpt();
       if (event.key == 19)
       {

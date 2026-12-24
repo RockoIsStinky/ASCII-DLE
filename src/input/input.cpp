@@ -20,12 +20,25 @@ bool Input::nextChar(char &out)
   return true;
 }
 
+void Input::disableRaw()
+{
+  // disable buffer too
+  bufferPos = 0;
+  bufferLen = 0;
+  tcsetattr(STDIN_FILENO, TCSANOW, &settings);
+}
+
+void Input::enableRaw()
+{
+  tcsetattr(STDIN_FILENO, TCSANOW, &raw);
+}
+
 Input::Input()
 {
   // read terminal attributes into the setting var
   if (tcgetattr(STDIN_FILENO, &settings) == -1)
     return;
-  termios raw = settings;
+  raw = settings;
   // input flags
   raw.c_iflag &= ~(ICRNL | IXON | BRKINT | INPCK | ISTRIP);
   raw.c_lflag &= ~(ICANON | ECHO | ISIG | IEXTEN);
@@ -43,7 +56,7 @@ Input::Input()
 }
 
 Input::~Input()
-{// destructor
+{                            // destructor
   std::cout << "\033[?1006l" // disables sgr
             << "\033[?1003l" // disbles moues tracking overall
             << "\033[?1002l" // disables button motion tracking, reporting mouse movement while holding
@@ -54,7 +67,7 @@ Input::~Input()
     tcsetattr(STDIN_FILENO, TCSANOW, &settings);
 }
 IptEvent Input::getIpt()
-{ // input parser
+{                       // input parser
   IptEvent event = {0}; // rst
   char key;
   if (!nextChar(key))
