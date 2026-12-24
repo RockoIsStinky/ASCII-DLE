@@ -43,13 +43,12 @@ void Editor::setText(int r, int g, int b)
 
 void Editor::setBackground(int r, int g, int b)
 {
-  std::cout << "\033[48;2;" << r << ";" << g << ";" << b << "m"
-            << "\033[2J"
-            << "\033[H"
-            << std::flush;
+  char buf[32];
+  snprintf(buf, sizeof(buf), "\033]11;rgb:%02x/%02x/%02x\007", r, g, b);
+  std::cout << buf << "\033[2J\033[H" << std::flush;
 }
 
-void Editor::saveDrawing(const Renderer &renderer, const Canvas &canvas, const Config &config)
+void Editor::saveDrawing(const Renderer &renderer, const Canvas &canvas, Config &config)
 {
   std::string saveStr = renderer.getFrame(canvas);
   std::ofstream outFile(config.outputPath);
@@ -60,8 +59,83 @@ void Editor::saveDrawing(const Renderer &renderer, const Canvas &canvas, const C
   outFile << saveStr;
   outFile.close();
 }
+void Editor::promptSave(const Renderer &renderer, const Canvas &canvas, Config &config, Input &input)
+{
+  paused = true;
+  std::string path;
+  size_t cursor = 0; // cursor pos for arrow nav
 
-void Editor::run(const Config &config)
+  auto redraw = [&]()
+  {
+    std::cout << "\r\033[2K\033[?25h"
+              << "\033[30;107m SAVE \033[0m Enter file path: " << path;
+    size_t back = path.size() - cursor;
+    if (back > 0)
+      std::cout << "\033[" << back << "D"; // move terminal cursor
+    std::cout << std::flush;
+  };
+
+  redraw();
+
+  while (true)
+  {
+    IptEvent ev = input.getIpt();
+    if (ev.isMouse || ev.key == 0)
+      continue;
+    if (ev.key == '\r' || ev.key == '\n') // entering creates a new lien so
+      break;
+    else if (ev.key == 27)
+    { // esc
+      IptEvent next = input.getIpt();
+      if (next.key == '[')
+      {
+        IptEvent dir = input.getIpt();
+        if (dir.key == 'D' && cursor > 0)
+        {
+          cursor--;
+          redraw();
+        } // left arrow
+        else if (dir.key == 'C' && cursor < path.size())
+        {
+          cursor++;
+          redraw();
+        } // right arrow
+        else
+        {
+          while (input.getIpt().key != 0)
+          {
+          }
+        } // ignore other sequence
+        continue;
+      }
+      path.clear(); // standalone esc
+      break;
+    }
+    else if ((ev.key == 127 || ev.key == 8) && cursor > 0)
+    {
+      path.erase(cursor - 1, 1);
+      cursor--;
+      redraw();
+    }
+    else if (ev.key >= 32 && ev.key <= 126)
+    {
+      path.insert(cursor, 1, ev.key);
+      cursor++;
+      redraw();
+    }
+  }
+  std::cout << "\033[?25l" << std::flush;
+  paused = false;
+  canvasChanged = true; // updates
+
+  if (!path.empty())
+  { // didy sus
+    config.outputPath = path;
+    saveDrawing(renderer, canvas, config);
+  }
+}
+
+void Editor::run(Config &config)
 {
   // 150 x 50 default
   Canvas canvas(config.w, config.h, 255);
@@ -113,6 +187,9 @@ void Editor::run(const Config &config)
       {
         if (config.outputPath.size() > 4) // 4 because .txt
           saveDrawing(renderer, canvas, config);
+        else
+          promptSave(renderer, canvas, config, input);
+
         break;
       }
       if (event.key == 0 && !event.isMouse)
@@ -223,15 +300,18 @@ void Editor::run(const Config &config)
         currTool->run(preview, toolInput);
       }
       // some larp information
-      renderer.render(preview);
-      std::cout << "\r\033[2K"
-                << "\033[30;107m Q \033[0m QUIT | "
-                << "\033[30;107m ^S \033[0m WRITE TO FILE"
-                << " || \033[30;107m Size \033[0m " << toolSize
-                << " | \033[30;107m Blur \033[0m " << toolBlur
-                << " | \033[30;107m Brightness \033[0m " << toolVal
-                << std::flush;
-      canvasChanged = false; // optimization
+      if (!paused)
+      {
+        renderer.render(preview);
+        std::cout << "\r\033[2K"
+                  << "\033[30;107m Q \033[0m QUIT | "
+                  << "\033[30;107m ^S \033[0m WRITE TO FILE"
+                  << " || \033[30;107m Size \033[0m " << toolSize
+                  << " | \033[30;107m Blur \033[0m " << toolBlur
+                  << " | \033[30;107m Brightness \033[0m " << toolVal
+                  << std::flush;
+        canvasChanged = false; // optimization
+      }
     }
   }
 }

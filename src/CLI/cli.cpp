@@ -38,12 +38,13 @@ void CLI::help()
 {
   std::cout << "\nASCII-DLE - SHIITTY ASCII DOODLER: \n"
             << "\nUSAGE:\n"
-            << "  asciidle canvas [rows] [columns] | [bgR] [bgG] [bgB] [textR] [textG] [textB] | path/to/savefile.txt \n"
+            << "  asciidle canvas [rows] [columns] | [bgR] [bgG] [bgB] [textR] [textG] [textB] | [path/to/savefile.txt] \n"
             << "\nARGS (all optional):\n"
-            << "  [rows]                Canvas width in characters (default: 150) \n"
-            << "  [columns]             Canvas height in characters (default: 50) \n"
-            << "  [bgR, bgG, bgB]       Background's RGB, HSV support coming soon^TM \n"
-            << "  [textR, textG, textB] Text's RGB, HSV Support Coming soon^TM \n"
+            << "  [rows]                 Canvas width in characters (default: 150) \n"
+            << "  [columns]              Canvas height in characters (default: 50) \n"
+            << "  [bgR, bgG, bgB]        Background's RGB, HSV support coming soon^TM \n"
+            << "  [textR, textG, textB]  Text's RGB, HSV Support Coming soon^TM \n"
+            << "  [path/to/savefile.txt] The path to where your ascii file will be saved"
             << "\nOPTIONS: \n"
             << "  help:                 Show this help message \n"
             << "  ver:                  Show current version\n"
@@ -52,7 +53,7 @@ void CLI::help()
             << "ascii-dle canvas 150 50 0 0 0 255 255 255 noir.txt       150x50 Pure Black N White\n"
             << "ascii-dle canvas 150 50 255 255 255                      150x50 White background \n"
             << "ascii-dle canvas 300 10                                  300x10 Wide Canvas with default terminal colors\n"
-            << "ascii-dle canvas 50 50 smoll.txt                         50x50 Small Canvas with default terminal colors\n\n";
+            << "ascii-dle canvas 50 50                                   50x50 Small Canvas with default terminal colors\n\n";
 }
 void CLI::version()
 {
