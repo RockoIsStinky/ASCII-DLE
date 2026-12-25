@@ -201,6 +201,7 @@ void Editor::run(Config &config)
   canChange = initialTool->canChange();
   // 150 x 50 default
   Canvas canvas(config.w, config.h, 255);
+  tracker.save(canvas); // so we can undo the first draw
   // init background color
   setBackground(config.bR, config.bG, config.bB);
   setText(config.tR, config.tG, config.tB);
