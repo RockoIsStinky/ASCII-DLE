@@ -23,8 +23,13 @@ uint8_t Canvas::getPx(int x, int y) const
   return pixels[y][x];
 }
 
-
 // setters
+
+void Canvas::setCanvas(Canvas &canvas)
+{
+  pixels = canvas.pixels;
+}
+
 void Canvas::setPx(int x, int y, uint8_t val)
 {
   pixels[y][x] = val;

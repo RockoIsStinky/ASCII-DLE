@@ -5,6 +5,9 @@
 #include "renderer.h"
 #include "canvas.h"
 
+// tracker
+#include "canvasTracker.h"
+
 // tool handlers
 #include "toolInput.h"
 #include "paintTool.h"
@@ -30,6 +33,7 @@
 // making variables global so no passes are needed
 Renderer renderer;
 Input input;
+Tracker tracker;
 
 // TOOLS
 ToolInput toolInput;
@@ -225,14 +229,24 @@ void Editor::run(Config &config)
         (config.outputPath.size() > 4) ? saveDrawing(canvas, config) : promptSave(canvas, config);
         break;
       }
-      if (ev.key == 0 && !ev.isMouse)
+      else if (ev.key == 26) // CTRL+Z
+      {
+        tracker.undo(canvas);
+
+        break;
+      }
+      else if (ev.key == 25) // CTRL+Y
+      {
+        tracker.redo(canvas);
+        break;
+      }
+      else if (ev.key == 0 && !ev.isMouse)
         break;
       canvasChanged = true;
       if (ev.isMouse)
       {
         if (ev.released)
         {
-          drawing = false;
           if (currTool == &rectangle)
           {
             // only draw the rectangle once we release it, i might have a seperate variable for this later on for shape tools
@@ -240,6 +254,8 @@ void Editor::run(Config &config)
             updateToolInput(toolInput, sX, sY, cX, cY, toolVal, toolSize, toolBlur);
             currTool->run(canvas, toolInput);
           }
+          drawing = false;
+          tracker.save(canvas);
         }
         // rectanglephobic :O :O :O :O
         if (drawing && currTool != &rectangle)
@@ -248,32 +264,34 @@ void Editor::run(Config &config)
           currTool->run(canvas, toolInput);
         }
       }
-      if (canvasChanged)
+    }
+    if (canvasChanged)
+    {
+      Canvas preview = canvas;
+      // only refreshes when the canvas changed, that's why u cant see ur cursor at the start
+      if (currTool == &rectangle)
       {
-        Canvas preview = canvas;
-        // only refreshes when the canvas changed, that's why u cant see ur cursor at the start
-        if (currTool == &rectangle)
-        {
 
-          updateToolInput(toolInput, (drawing) ? sX : (cX + 1), (drawing) ? sY : (cY + 1), cX, cY, toolVal, toolSize, toolBlur);
-          currTool->run(preview, toolInput);
-        }
-        else
-        {
-          updateToolInput(toolInput, cX, cY, cX, cY, toolVal, toolSize, toolBlur);
-          currTool->run(preview, toolInput);
-        }
-        // some larp information
-        renderer.render(preview);
-        std::cout << "\r\033[2K"
-                  << "\033[30;107m Q \033[0m QUIT | "
-                  << "\033[30;107m ^S \033[0m WRITE TO FILE"
-                  << " || \033[30;107m Size \033[0m " << toolSize
-                  << " | \033[30;107m Softness \033[0m " << toolBlur
-                  << " | \033[30;107m Value \033[0m " << toolVal
-                  << std::flush;
-        canvasChanged = false; // optimization
+        updateToolInput(toolInput, (drawing) ? sX : (cX + 1), (drawing) ? sY : (cY + 1), cX, cY, toolVal, toolSize, toolBlur);
+        currTool->run(preview, toolInput);
       }
+      else
+      {
+        updateToolInput(toolInput, cX, cY, cX, cY, toolVal, toolSize, toolBlur);
+        currTool->run(preview, toolInput);
+      }
+      // some larp information
+      renderer.render(preview);
+      std::cout << "\r\033[2K"
+                << "\033[30;107m Q \033[0m QUIT | "
+                << "\033[30;107m ^Z \033[0m UNDO | "
+                << "\033[30;107m ^Y \033[0m REDO | "
+                << "\033[30;107m ^S \033[0m WRITE TO FILE"
+                << " || \033[30;107m Size \033[0m " << toolSize
+                << " | \033[30;107m Softness \033[0m " << toolBlur
+                << " | \033[30;107m Value \033[0m " << toolVal
+                << std::flush;
+      canvasChanged = false; // optimization
     }
   }
 }
