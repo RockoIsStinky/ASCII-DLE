@@ -13,6 +13,7 @@ public: // pog
   void updateToolInput(ToolInput &input, int sX, int sY, int cX, int cY, int val, int rad, float blur);
   void saveDrawing(const Canvas &canvas, Config &config);
   void promptSave(const Canvas &canvas, Config &config);
+  void renderWindow(const Renderer &renderer, const Canvas &canvas, Config &config);
   IptEvent getControls();
 
 private:

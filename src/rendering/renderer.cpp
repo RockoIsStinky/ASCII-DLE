@@ -27,7 +27,7 @@ void Renderer::render(const Canvas &canvas) const
     }
     frame += '\n';
   }
-  std::cout << "\033[H" << frame << std::flush;
+  std::cout << frame << std::flush;
 }
 
 std::string Renderer::getFrame(const Canvas &canvas) const

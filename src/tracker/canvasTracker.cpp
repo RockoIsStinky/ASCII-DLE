@@ -2,7 +2,7 @@
 
 void Tracker::save(const Canvas &canvas)
 {
-  // didy
+  // save it to the undo stack and clear the redo stack since you can only redo ur undoes lol
   undoStack.push_back(canvas);
   redoStack.clear();
 }

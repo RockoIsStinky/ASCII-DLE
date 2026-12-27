@@ -77,7 +77,7 @@ void Initializer::getSize()
 
   if (ioctl(STDOUT_FILENO, TIOCGWINSZ, &ws) == 0)
   {
-    columns = ws.ws_col - 5;
+    columns = ws.ws_col;
     rows = ws.ws_row - 5;
   }
 #endif

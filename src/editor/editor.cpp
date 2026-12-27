@@ -8,6 +8,9 @@
 // tracker
 #include "canvasTracker.h"
 
+// wow cool layout
+#include "layout.h"
+
 // tool handlers
 #include "toolInput.h"
 #include "paintTool.h"
@@ -186,12 +189,21 @@ IptEvent Editor::getControls()
 
     case 'q': // quit, this will also prevent from the terminal being flooded with mouse inputs
       running = false;
-      std::cout << "\033[?1049l" << std::flush;
+      std::cout << "\033[?25h\033[?1049l" << std::flush;
       break;
     }
   }
   updateToolInput(toolInput, sX, sY, cX, cY, toolVal, toolSize, toolBlur);
   return event;
+}
+
+void Editor::renderWindow(const Renderer &renderer, const Canvas &canvas, Config &config)
+{
+  std::string nameBar = " " + std::to_string(config.w) + "x" + std::to_string(config.h);
+  centerAlign(nameBar, config.w);
+  std::cout << "\033[H"
+            << "\033[30;107m" << nameBar << "\033[0m\n";
+  renderer.render(canvas);
 }
 
 void Editor::run(Config &config)
@@ -211,10 +223,8 @@ void Editor::run(Config &config)
   running = true;
   drawing = false;
   // erases the display and move the cursor to the start position
-  // ansi magic
-  std::cout
-      << "\033[2J\033[H";
-  renderer.render(canvas);
+  std::cout << "\033[2J\033[?25l\033[1B"; // move the cursor down 1 so we can show the neat bar and hide the cursor also
+  renderWindow(renderer, canvas, config);
 
   while (running)
   {
@@ -282,16 +292,24 @@ void Editor::run(Config &config)
         currTool->run(preview, toolInput);
       }
       // some larp information
-      renderer.render(preview);
-      std::cout << "\r\033[2K"
-                << "\033[30;107m Q \033[0m QUIT | "
-                << "\033[30;107m ^Z \033[0m UNDO | "
-                << "\033[30;107m ^Y \033[0m REDO | "
-                << "\033[30;107m ^S \033[0m WRITE TO FILE"
-                << " || \033[30;107m Size \033[0m " << toolSize
-                << " | \033[30;107m Softness \033[0m " << toolBlur
-                << " | \033[30;107m Value \033[0m " << toolVal
-                << std::flush;
+      renderWindow(renderer, preview, config);
+
+      std::string bottomBar = "\033[30;107m Q \033[0m QUIT | "
+                              "\033[30;107m ^Z \033[0m UNDO | "
+                              "\033[30;107m ^Y \033[0m REDO | "
+                              "\033[30;107m ^S \033[0m WRITE TO FILE"
+                              " || \033[30;107m Size \033[0m " +
+                              std::to_string(toolSize) +
+                              " | \033[30;107m Softness \033[0m " + std::to_string(toolBlur) +
+                              " | \033[30;107m Value \033[0m " + std::to_string(toolVal);
+
+      centerAlign(bottomBar, config.w);
+      std::cout
+          << "\r\033[2K" << bottomBar << std::flush;
+      std::cout
+          << "\r\033[2K"
+          << bottomBar
+          << std::flush;
       canvasChanged = false; // optimization
     }
   }

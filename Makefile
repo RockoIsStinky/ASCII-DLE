@@ -1,6 +1,6 @@
 CXX = clang++
 CXXFLAGS = -std=c++17 -Wall -Wextra
-INCLUDES = -Isrc/editor -Isrc/input -Isrc/rendering -Isrc/tools -Isrc/toolbar -Isrc/tracker
+INCLUDES = -Isrc/editor -Isrc/input -Isrc/rendering -Isrc/tools -Isrc/toolbar -Isrc/tracker -Isrc/CLI
 LDFLAGS = -lreadline
 
 SOURCES = $(shell find src -name '*.cpp')
