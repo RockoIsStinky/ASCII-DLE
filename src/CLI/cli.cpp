@@ -7,10 +7,13 @@
 #include <string>
 #include <vector>
 #include <algorithm>
+#include <unistd.h>
+
+std::string defRamp = "$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/|()1{}[]?-_+~<>i!lI:. ";
 
 void CLI::run(int argc, char *argv[])
 {
-
+  defRamp = loadRamp(defRamp);
   if (argc >= 2)
   {
     std::string command = argv[1];
@@ -24,7 +27,14 @@ void CLI::run(int argc, char *argv[])
       Initializer initializer;
       Config config = initializer.parse(argc - 2, argv + 2);
       Editor editor;
-      editor.run(config);
+      editor.run(config, defRamp);
+      return;
+    }
+    else if (command == "ramp")
+    {
+      // having multiple ramp options would be nice
+      editRamp();
+      saveRamp(defRamp);
       return;
     }
   }
@@ -36,7 +46,7 @@ void CLI::run(int argc, char *argv[])
   Initializer initializer;
   Config config = initializer.parse(argc - 1, argv + 1);
   Editor editor;
-  editor.run(config);
+  editor.run(config, defRamp);
 }
 void CLI::help()
 {
@@ -62,6 +72,50 @@ void CLI::help()
             << "  ascii-dle canvas max max bigcanvas.txt                   Max terminal size with default terminal colors\n"
             << "  ascii-dle canvas 150 50 0 0 0 255 255 255 noir.txt       150x50 Pure Black N White\n"
             << "  ascii-dle canvas 150 50 255 255 255                      150x50 White background \n\n";
+}
+
+void CLI::editRamp()
+{
+  std::cout << "\n\n" + highlight(" RAMP OPTIONS ") +
+                   "\n\n 16 hybrid: █▓▒░@#%*+=-:. " +
+                   "\n 16 blocks: █▓▒░▛▜▙▟▌▐▀▄●•∙ " +
+                   "\n 16 ascii: $@B%8WM#*oahbd:. " +
+                   "\n\n 32 hybrid: █▓▒░$@B%8&WM#*oahkbdpqwmZO0+-:.' " +
+                   "\n 32 blocks: █▓▒░▛▜▙▟▌▐▀▄▆▅▃▂▁●◉◎○•∙·;:~-='` " +
+                   "\n 32 ascii:$@B%8&WM#*oahkbdpqwmZO0QLCJUY+:. " +
+                   "\n\n 64 hybrid: █▓▒░$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/|()1{}[]?-_+~<>:. " +
+                   "\n 64 blocks: █▇▉▛▜▙▟▓▆▊●◖◗◕◆■▅▋◐◑◒◓◉◈▣▤▥▦▧▨▩▒▄▌▐▀▞▚▃▍◎◊□◌◍░▖▗▝▘▂▎•◦∙·∘°˙'`. " +
+                   "\n 64 ascii: $@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/|()1{}[]?-_+~<>i!lI:. " +
+                   "\n default: $@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/|()1{}[]?-_+~<>i!lI:. \n\n";
+
+  std::string opt;
+  std::cout << "enter the name of the ramp or a new ramp: " << std::flush;
+  std::getline(std::cin, opt);
+
+  if (opt == "16 hybrid")
+    defRamp = "█▓▒░@#%*+=-:. ";
+  else if (opt == "16 blocks")
+    defRamp = "█▓▒░▛▜▙▟▌▐▀▄●•∙ ";
+  else if (opt == "16 ascii")
+    defRamp = "$@B%8WM#*oahbd:. ";
+  else if (opt == "32 hybrid")
+    defRamp = "█▓▒░$@B%8&WM#*oahkbdpqwmZO0+-:.' ";
+  else if (opt == "32 blocks")
+    defRamp = "█▓▒░▛▜▙▟▌▐▀▄▆▅▃▂▁●◉◎○•∙·;:~-='` ";
+  else if (opt == "32 ascii")
+    defRamp = "$@B%8&WM#*oahkbdpqwmZO0QLCJUY+:. ";
+  else if (opt == "64 hybrid")
+    defRamp = "█▓▒░$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/|()1{}[]?-_+~<>:. ";
+  else if (opt == "64 ascii")
+    defRamp = "$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/|()1{}[]?-_+~<>i!lI:. ";
+  else if (opt == "64 blocks")
+    defRamp = "█▇▉▛▜▙▟▓▆▊●◖◗◕◆■▅▋◐◑◒◓◉◈▣▤▥▦▧▨▩▒▄▌▐▀▞▚▃▍◎◊□◌◍░▖▗▝▘▂▎•◦∙·∘°˙'`. ";
+  else if (opt == "default")
+    defRamp = "$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/|()1{}[]?-_+~<>i!lI:. ";
+  else
+    defRamp = opt;
+
+  std::cout << "ramp set to: " << defRamp << "\n\n";
 }
 void CLI::info()
 {
@@ -121,7 +175,7 @@ kB@@@@@@@@@@@@@@@@@@@@@@@BkCt~^                        't#@@
  .}q@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
  >C@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 )art";
-  std::string bottomContent = highlight(" ASCII DOODLER WRITTEN IN C++ WITH SHITTY CLI MADE BY LARPER FOR LARPERS ") + "\n" + highlight(" ASCII-DLE Alpha v0.0.9 ") + "\n\n\n" + highlight(" KEYBINDS / CONTROLS ") + "\n\n" + highlight(" SPACE + SCROLL ") + " VALUE CHANGE \n" + highlight(" ^ + SPACE ") + " SOFTNESS\n\n\n" + highlight(" TOOLS ") + "\n\n" + highlight(" 1 ") + " PAINT" + highlight(" 2 ") + " ERASER" + highlight(" 3 ") + " RECTANGLE ";
+  std::string bottomContent = highlight(" ASCII DOODLER WRITTEN IN C++ WITH SHITTY CLI MADE BY LARPER FOR LARPERS ") + "\n" + highlight(" ASCII-DLE Alpha v0.0.9 ") + "\n\n\n" + highlight(" KEYBINDS / CONTROLS ") + "\n\n" + highlight(" SPACE + SCROLL ") + " VALUE CHANGE \n" + highlight(" ^ + SPACE ") + " SOFTNESS\n\n\n" + highlight(" TOOLS ") + "\n\n" + highlight(" 1 ") + " PAINT " + highlight(" 2 ") + " ERASER" + highlight(" 3 ") + " RECTANGLE ";
   std::string rightContent = "\n\n" + title + '\n' + bottomContent;
 
   size_t posL = 0, posR = 0;

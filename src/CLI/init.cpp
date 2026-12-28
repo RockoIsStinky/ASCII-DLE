@@ -1,13 +1,11 @@
 #include "init.h"
 #include <iostream>
-#include <string>
 
 #ifdef _WIN32
 #include <windows.h>
 #else
 #include <sys/ioctl.h>
 #include <unistd.h>
-#include <filesystem>
 #endif
 
 int columns = 0, rows = 0;
@@ -81,4 +79,57 @@ void Initializer::getSize()
     rows = ws.ws_row - 5;
   }
 #endif
+}
+
+static std::filesystem::path getConfigPath()
+{
+#ifdef _WIN32
+  const char *home = std::getenv("USERPROFILE");
+#else
+  const char *home = std::getenv("HOME");
+#endif
+  if (!home)
+  {
+    std::cerr << "error: home directory env var not found\n";
+    return {};
+  }
+  return std::filesystem::path(home) / ".ascii-dle";
+}
+
+void saveRamp(const std::string &ramp)
+{
+  auto path = getConfigPath();
+  if (path.empty())
+    return;
+
+  std::error_code ec;
+  std::filesystem::create_directories(path, ec);
+  if (ec)
+  {
+    std::cerr << "error creating directory: " << ec.message() << "\n";
+    return;
+  }
+
+  std::ofstream file(path / "ramp.txt", std::ios::trunc);
+  if (!file.is_open())
+  {
+    std::cerr << "error: could not open " << (path / "ramp.txt") << " for writing\n";
+    return;
+  }
+  file << ramp;
+}
+std::string loadRamp(const std::string &fallback)
+{
+  auto path = getConfigPath();
+  if (path.empty())
+    return fallback;
+
+  std::ifstream file(path / "ramp.txt");
+  if (!file.is_open())
+    return fallback;
+
+  std::string ramp;
+  std::getline(file, ramp);
+
+  return ramp.empty() ? fallback : ramp;
 }

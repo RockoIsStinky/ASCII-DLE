@@ -7,8 +7,25 @@
 #include <iostream>
 
 // clank
-const std::string ramp = "@B8#%*oahkbdpqwmZO0QLCJUYXzcvunxrjft/\\|()1{}[]?-_+~<>i!lI;:,\"^`'. ";
 
+void Renderer::setRamp(const std::string newRamp)
+{ // supports UTF-8 ramps
+  ramp.clear();
+  for (size_t i = 0; i < newRamp.size();)
+  {
+    unsigned char c = static_cast<unsigned char>(newRamp[i]);
+    size_t charLen = 1;
+    if ((c & 0xE0) == 0xC0)
+      charLen = 2;
+    else if ((c & 0xF0) == 0xE0)
+      charLen = 3;
+    else if ((c & 0xF8) == 0xF0)
+      charLen = 4;
+
+    ramp.push_back(newRamp.substr(i, charLen));
+    i += charLen;
+  }
+}
 void Renderer::render(const Canvas &canvas) const
 {
   // brightness ramp, left is the brightest and right is the darkest

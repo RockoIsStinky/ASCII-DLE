@@ -1,13 +1,41 @@
-#include "tool.h"
-#include "canvas.h"
+// pencil = 0, eraser = 255
 #include "input.h"
 #include "renderer.h"
+#include "canvas.h"
+
+// tracker
+#include "canvasTracker.h"
+
+// wow cool layout
+#include "layout.h"
+
+// tool handlers
+#include "toolInput.h"
+#include "paintTool.h"
+#include "rectTool.h"
+
+// toolbar
+#include "toolbar.h"
+
+// needed libs
+#include <stdio.h>
+#include <cstdio>
+#include <cstdlib>
+#include <iostream>
+#include <fstream>
+#include <chrono>
+
+#include <string>
+#include <sys/ioctl.h>
+#include <unistd.h>
+
+#include <readline/readline.h>
 #include "../CLI/init.h" // for CLI initialization
 
 class Editor
 {
 public: // pog
-  void run(Config &config);
+  void run(Config &config, std::string ramp);
   void setText(int r, int g, int b);
   void setBackground(int r, int g, int b);
   void updateToolInput(ToolInput &input, int sX, int sY, int cX, int cY, int val, int rad, float blur);

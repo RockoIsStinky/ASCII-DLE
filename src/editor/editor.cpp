@@ -1,38 +1,5 @@
 // the main code that runs everythang
-// pencil = 0, eraser = 255
 #include "editor.h"
-#include "input.h"
-#include "renderer.h"
-#include "canvas.h"
-
-// tracker
-#include "canvasTracker.h"
-
-// wow cool layout
-#include "layout.h"
-
-// tool handlers
-#include "toolInput.h"
-#include "paintTool.h"
-#include "rectTool.h"
-
-// toolbar
-#include "toolbar.h"
-
-// needed libs
-#include <stdio.h>
-#include <cstdio>
-#include <cstdlib>
-#include <iostream>
-#include <fstream>
-#include <chrono>
-
-#include <string>
-#include <sys/ioctl.h>
-#include <unistd.h>
-
-#include <readline/readline.h>
-
 // making variables global so no passes are needed
 Renderer renderer;
 Input input;
@@ -206,8 +173,10 @@ void Editor::renderWindow(const Renderer &renderer, const Canvas &canvas, Config
   renderer.render(canvas);
 }
 
-void Editor::run(Config &config)
+void Editor::run(Config &config, std::string ramp)
 {
+  input.initInput();
+  renderer.setRamp(ramp);
   // Starter configs;
   toolbar.setTool(0);
   canChange = initialTool->canChange();

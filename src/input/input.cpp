@@ -20,20 +20,7 @@ bool Input::nextChar(char &out)
   return true;
 }
 
-void Input::disableRaw()
-{
-  // disable buffer too
-  bufferPos = 0;
-  bufferLen = 0;
-  tcsetattr(STDIN_FILENO, TCSANOW, &settings);
-}
-
-void Input::enableRaw()
-{
-  tcsetattr(STDIN_FILENO, TCSANOW, &raw);
-}
-
-Input::Input()
+void Input::initInput()
 {
   // read terminal attributes into the setting var
   if (tcgetattr(STDIN_FILENO, &settings) == -1)
@@ -53,6 +40,27 @@ Input::Input()
   std::cout << "\033[?1003h" // tracks all mouse movement
             << "\033[?1006h" // SGR extended mode, required for mouse coords > 233 & parsing
             << std::flush;   // bullshit i dont know what im doing
+}
+
+void Input::disableRaw()
+{
+  // disable buffer too
+  bufferPos = 0;
+  bufferLen = 0;
+  tcsetattr(STDIN_FILENO, TCSANOW, &settings);
+  std::cout << "\033[?1006l\033[?1003l\033[?1002l\033[?1000l" << std::flush;
+  if (init)
+    tcsetattr(STDIN_FILENO, TCSANOW, &settings);
+  tcflush(STDIN_FILENO, TCIFLUSH); // leftover mouse coords
+}
+
+void Input::enableRaw()
+{
+  if (!init)
+    return;
+
+  tcsetattr(STDIN_FILENO, TCSANOW, &raw);
+  std::cout << "\033[?1003h\033[?1006h" << std::flush; // enable mosue tracking n sgr
 }
 
 Input::~Input()

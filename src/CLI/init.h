@@ -1,6 +1,10 @@
 #pragma once
 #include <string>
-
+#include <string_view>
+#include <fstream>
+#include <cstdlib>
+#include <filesystem>
+#include <exception>
 struct Config
 {
   int w = 150;
@@ -16,6 +20,7 @@ struct Config
   int tB = -1;
 
   std::string outputPath = "";
+  std::string ramp = ""; // ramp saving :O
 };
 
 class Initializer
@@ -24,3 +29,6 @@ public:
   Config parse(int argc, char *argv[]);
   void getSize();
 };
+
+std::string loadRamp(const std::string &fallback);
+void saveRamp(const std::string &ramp);

@@ -17,12 +17,13 @@ struct IptEvent
 class Input
 {
 public:
-  Input();
+  Input() = default;
   ~Input(); // im larping i have no idea what this does
 
   IptEvent getIpt();
   void disableRaw();
   void enableRaw();
+  void initInput();
 
 private:
   termios settings;

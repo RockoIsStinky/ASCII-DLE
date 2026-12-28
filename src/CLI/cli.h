@@ -8,5 +8,6 @@ public:
 private:
   void help();
   void info();
+  void editRamp();
   void init(int argc, char *argv[]);
 };
