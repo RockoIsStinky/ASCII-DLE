@@ -294,22 +294,11 @@ void Editor::run(Config &config)
       // some larp information
       renderWindow(renderer, preview, config);
 
-      std::string bottomBar = "\033[30;107m Q \033[0m QUIT | "
-                              "\033[30;107m ^Z \033[0m UNDO | "
-                              "\033[30;107m ^Y \033[0m REDO | "
-                              "\033[30;107m ^S \033[0m WRITE TO FILE"
-                              " || \033[30;107m Size \033[0m " +
-                              std::to_string(toolSize) +
-                              " | \033[30;107m Softness \033[0m " + std::to_string(toolBlur) +
-                              " | \033[30;107m Value \033[0m " + std::to_string(toolVal);
-
+      std::string bottomBar = highlight(" Q ") + " QUIT | " + highlight(" ^Z ") + " UNDO | " + highlight(" ^Y ") + " REDO | " + highlight(" ^S ") + " WRITE TO FILE || " + highlight(" SIZE ") + " " + std::to_string(toolSize) + " " + highlight(" SOFTNESS ") + " " + std::to_string(toolBlur).substr(0, 3) + " " + highlight(" VALUE ") + " " + std::to_string(toolVal);
+      wrap(bottomBar, config.w);
       centerAlign(bottomBar, config.w);
-      std::cout
-          << "\r\033[2K" << bottomBar << std::flush;
-      std::cout
-          << "\r\033[2K"
-          << bottomBar
-          << std::flush;
+
+      std::cout << "\r\033[J" << bottomBar << std::flush;
       canvasChanged = false; // optimization
     }
   }
