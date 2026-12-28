@@ -176,7 +176,7 @@ kB@@@@@@@@@@@@@@@@@@@@@@@BkCt~^                        't#@@
  .}q@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
  >C@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 )art";
-  std::string bottomContent = highlight(" ASCII DOODLER WRITTEN IN C++ WITH SHITTY CLI MADE BY LARPER FOR LARPERS ") + "\n" + highlight(" ASCII-DLE Alpha v0.0.9 ") + "\n\n\n" + highlight(" KEYBINDS / CONTROLS ") + "\n\n" + highlight(" SPACE + SCROLL ") + " VALUE CHANGE \n" + highlight(" ^ + SPACE ") + " SOFTNESS\n\n\n" + highlight(" TOOLS ") + "\n\n" + highlight(" 1 ") + " PAINT " + highlight(" 2 ") + " ERASER" + highlight(" 3 ") + " RECTANGLE ";
+  std::string bottomContent = highlight(" ASCII DOODLER WRITTEN IN C++ WITH SHITTY CLI MADE BY LARPER FOR LARPERS ") + "\n" + highlight(" ASCII-DLE Alpha v0.1.1 ") + "\n\n\n" + highlight(" KEYBINDS / CONTROLS ") + "\n\n" + highlight(" SPACE + SCROLL ") + " VALUE CHANGE \n" + highlight(" ^ + SPACE ") + " SOFTNESS\n\n\n" + highlight(" TOOLS ") + "\n\n" + highlight(" 1 ") + " PAINT " + highlight(" 2 ") + " ERASER" + highlight(" 3 ") + " RECTANGLE " + "\n\n" + highlight(" CURRENT RAMP ") + " " + defRamp + "\n\n";
   std::string rightContent = "\n\n" + title + '\n' + bottomContent;
 
   size_t posL = 0, posR = 0;
