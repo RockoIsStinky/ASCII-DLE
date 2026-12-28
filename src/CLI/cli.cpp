@@ -5,6 +5,8 @@
 
 #include <iostream>
 #include <string>
+#include <vector>
+#include <algorithm>
 
 void CLI::run(int argc, char *argv[])
 {
@@ -66,11 +68,75 @@ void CLI::info()
   std::string title = R"art(
  /█▀▀█     /███    /████    /███    /███            /███     /█      /█▀▀▀
 │ ▓▓▓▓    │ ▓_/   │ ▓__/   │/_▓/   │/_▓/    /███   │-▓_/▓   │ ▓     │ ▓▓▓▓  
-│_▒_/▒    │/_▒    │ ▒       │ ▒     │ ▒    │ ▒▒▒   │ ▒│ ▒   │ ▒     │_▒_/  
+│ ▒_/▒    │/_▒    │ ▒       │ ▒     │ ▒    │ ▒▒▒   │ ▒│ ▒   │ ▒     │ ▒_/  
 │ ░│ ░    /░░░    │ ░░░░    /░░░    /░░░   │/__/   │ ░░░/   │ ░░░   │ ░░░░ 
 │_/|_/   │/__/    │/___/   │/__/   │/__/           │/__/    │/__/   │/___/ 
 )art";
-  std::string bottomContent = highlight(" ascii doodler with a neat CLI made by larper for larpers ") + "\nASCII-DLE Alpha v0.0.8\n";
-  centerAlign(bottomContent, 75);
-  std::cout << +"\n\n" + title + '\n' + bottomContent + "\n\n";
+  std::string featuredArt = R"art(@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@Bdu-^                         
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#0|I                        
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@qf!.                      
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@wtI                      
+@@@@@@@@@@@@@@@@@@@@@@@@@{   {@@@@@8Q}^                     
+@@@@@@@@@@@@@@@@@@@@@@@@\     \@@@@@kx!.                    
+@@@@@@@@@@@@@@@@@@@@@@@@@{   {@@@@@@%Y_'                    
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#J?`                    
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%Y_'                    
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@kx!.                    
+@@@@@@@@@@@@@@@@@@@@@@@@@@\ \@@@@@@8Q}^                     
+@@@@@@@@@@@@@@@@@@@@@@@@\  \@@@@@@@wtI                      
+@@@@@@@@@@{   {@@@@@@\    \@@@@@@@qf!.                      
+@@@@@@@@@\     \@@@@\   \@@@@@@@#0|I                       .
+@@@@@@@@@@{   {@@@@@@@@@@@@@@@Bdu-^                      Ixb
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@8pv],                       +m@@
+kB@@@@@@@@@@@@@@@@@@@@@@@BkCt~^                        't#@@
+~(vOk#@@@@@@@@@@@@@@@#kOv(~".                        Ixb@@@@
+  ."!-)fuYL0OZO0LYuf)-!".                           +m@@@@@@
+        ..'`````'..                                't#@@@@@@
+                                                    +m@@@@@@
+                                                     Ixb@@@@
+                                                       ,u8@@
+                                                       ;X@@@
+                                                       ,u8@@
+                                                       .1k@@
+                                        ?0h0?           ;v8@
+                                       +#@@@#+       'i|Jb#@
+                                        ?0h0?      .ixd@@@@@
+                                                  ._J#@@@@@@
+                                                  lu*@@@@@@@
+                                                  ~U8@@@@@@@
+                                   .>/YLY/>.    .'lu*@@@@@@@
+                                  ;v#@@@@@#v!-)jvUQZw#@@@@@@
+                                  [b@@@@@@@bb%B@@@@@@@@@@@@@
+                                  ;v#@@@@@@@@@@@@@@@@@@@@@@@
+                                 .I1XbB@@@@@@@@@@@@@@@@@@@@@
+                               .;{Uh@@@@@@@@@@@@@@@@@@@@@@@@
+                   .>.        `+ndB@@@@@@@@@@@@@@@@@@@@@@@@@
+                  t@@@t      "[Uo@@@@@@@@@@@@@@@@@@@@@@@@@@@
+                   .>.      "}C%@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+                           `?Y*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+                          .!rb@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+       .,>?{){?>,.   ,xa@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+    '~xq#@@@@@@@#qx+a@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+  .+U#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+ .}q@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+ >C@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+)art";
+  std::string bottomContent = highlight(" ASCII DOODLER WRITTEN IN C++ WITH SHITTY CLI MADE BY LARPER FOR LARPERS ") + "\n" + highlight(" ASCII-DLE Alpha v0.0.9 ") + "\n\n\n" + highlight(" KEYBINDS / CONTROLS ") + "\n\n" + highlight(" SPACE + SCROLL ") + " VALUE CHANGE \n" + highlight(" ^ + SPACE ") + " SOFTNESS\n\n\n" + highlight(" TOOLS ") + "\n\n" + highlight(" 1 ") + " PAINT" + highlight(" 2 ") + " ERASER" + highlight(" 3 ") + " RECTANGLE ";
+  std::string rightContent = "\n\n" + title + '\n' + bottomContent;
+
+  size_t posL = 0, posR = 0;
+  std::cout << "\n\n"; // margin go brrr
+  while (posL < featuredArt.size() || posR < rightContent.size())
+  {
+    size_t nextL = featuredArt.find('\n', posL);
+    std::string left = (posL < featuredArt.size()) ? featuredArt.substr(posL, nextL - posL) : std::string(60, ' ');
+    posL = (nextL == std::string::npos) ? featuredArt.size() : nextL + 1;
+
+    size_t nextR = rightContent.find('\n', posR);
+    std::string right = (posR < rightContent.size()) ? rightContent.substr(posR, nextR - posR) : "";
+    posR = (nextR == std::string::npos) ? rightContent.size() : nextR + 1;
+
+    std::cout << left << "     " << right << '\n';
+  }
+  std::cout << "\n\n"; // margin go brrr
 }
