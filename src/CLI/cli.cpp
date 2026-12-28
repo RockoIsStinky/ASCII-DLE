@@ -96,17 +96,17 @@ void CLI::editRamp()
   if (opt == "16 hybrid")
     defRamp = "█▓▒░@#%*+=-:. ";
   else if (opt == "16 blocks")
-    defRamp = "█▓▒░▛▜▙▟▌▐▀▄●•∙ ";
+    defRamp = "█▛▜▙▟▌▐▓▒░▀▄●•∙ ";
   else if (opt == "16 ascii")
     defRamp = "$@B%8WM#*oahbd:. ";
   else if (opt == "32 hybrid")
     defRamp = "█▓▒░$@B%8&WM#*oahkbdpqwmZO0+-:.' ";
   else if (opt == "32 blocks")
-    defRamp = "█▓▒░▛▜▙▟▌▐▀▄▆▅▃▂▁●◉◎○•∙·;:~-='` ";
+    defRamp = "█▛▜▙▟▌▐▓▒░▀▄▆▅▃▂▁●◉◎○•∙·;:~-='` ";
   else if (opt == "32 ascii")
     defRamp = "$@B%8&WM#*oahkbdpqwmZO0QLCJUY+:. ";
   else if (opt == "64 hybrid")
-    defRamp = "█▓▒░$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/|()1{}[]?-_+~<>:. ";
+    defRamp = "█$@B%8&WM#▓▒░*oahkbdpqwmZO0QLCJUYXzcvunxrjft/|()1{}[]?-_+~<>:. ";
   else if (opt == "64 ascii")
     defRamp = "$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/|()1{}[]?-_+~<>i!lI:. ";
   else if (opt == "64 blocks")
