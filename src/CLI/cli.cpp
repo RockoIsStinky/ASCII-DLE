@@ -64,6 +64,7 @@ void CLI::help()
             << "  Scroll: Tool Size, Space + Scroll: Tool's Brightness / Value, ^ + Scroll: Tool's Softness \n"
             << "\n \033[7m OPTIONS \033[0m \n"
             << "  ascii-dle help:             Show this help message \n"
+            << "  ascii-dle ramp:             This lets you choose your ascii ramp \n"
             << "  ascii-dle:                  Show current version & info\n"
             << "\n \033[7m EXAMPLES \033[0m \n"
             << "  ascii-dle canvas 150 50 20 90 255 255 255 255 retro.txt  150x50 Retro Blue Background & White Text Canvas\n"

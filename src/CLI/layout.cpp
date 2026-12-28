@@ -65,7 +65,7 @@ void wrap(std::string &str, int w)
   }
 }
 
-std::string highlight(std::string str)
+std::string highlight(const std::string &str)
 {
-  return "\033[30;107m" + str + "\033[0m";
+  return "\033[7m" + str + "\033[0m"; // inverse
 }

@@ -168,6 +168,7 @@ void Editor::renderWindow(const Renderer &renderer, const Canvas &canvas, Config
 {
   std::string nameBar = " " + std::to_string(config.w) + "x" + std::to_string(config.h);
   centerAlign(nameBar, config.w);
+  highlight(nameBar);
   std::cout << "\033[H"
             << "\033[30;107m" << nameBar << "\033[0m\n";
   renderer.render(canvas);
