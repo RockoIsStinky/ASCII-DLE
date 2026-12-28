@@ -78,31 +78,31 @@ void CLI::help()
 void CLI::editRamp()
 {
   std::cout << "\n\n" + highlight(" RAMP OPTIONS ") +
-                   "\n\n 16 hybrid: █▓▒░@#%*+=-:. " +
-                   "\n 16 blocks: █▓▒░▛▜▙▟▌▐▀▄●•∙ " +
+                   "\n\n 16 hybrid: █@#%*▓▒░+=-:. " +
+                   "\n 16 blocks: █▛▜▙▟▌▐▀▄▓▒░●•∙ " +
                    "\n 16 ascii: $@B%8WM#*oahbd:. " +
-                   "\n\n 32 hybrid: █▓▒░$@B%8&WM#*oahkbdpqwmZO0+-:.' " +
-                   "\n 32 blocks: █▓▒░▛▜▙▟▌▐▀▄▆▅▃▂▁●◉◎○•∙·;:~-='` " +
-                   "\n 32 ascii:$@B%8&WM#*oahkbdpqwmZO0QLCJUY+:. " +
-                   "\n\n 64 hybrid: █▓▒░$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/|()1{}[]?-_+~<>:. " +
-                   "\n 64 blocks: █▇▉▛▜▙▟▓▆▊●◖◗◕◆■▅▋◐◑◒◓◉◈▣▤▥▦▧▨▩▒▄▌▐▀▞▚▃▍◎◊□◌◍░▖▗▝▘▂▎•◦∙·∘°˙'`. " +
+                   "\n\n 32 hybrid: █$@B%8&WM#▓▒░*oahkbdpqwmZO0+-:.' " +
+                   "\n 32 blocks: █▛▜▙▟▌▐▀▄▆▅▃▓▒░▂▁●◉◎○•∙·;:~-='` " +
+                   "\n 32 ascii: $@B%8&WM#*oahkbdpqwmZO0QLCJUY+:. " +
+                   "\n\n 64 hybrid: █$@B%8&WM#▓▒░*oahkbdpqwmZO0QLCJUYXzcvunxrjft/|()1{}[]?-_+~<>:. " +
+                   "\n 64 blocks: █▇▉▛▜▙▟▓▆▊▒▄▝▘▂▎▌▐▀▞▚▃▍▋▅●◖◗◕◆■◐◑◒◓◉◈▣▤▥▦▧▨▩◎◊□◌◍░▖▗•◦∙·∘°˙'`. " +
                    "\n 64 ascii: $@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/|()1{}[]?-_+~<>i!lI:. " +
-                   "\n default: $@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/|()1{}[]?-_+~<>i!lI:. \n\n";
+                   "\n default: @$B%8&WM#ZO0QLCJUYX*hkoabdpqwmzcvunxrjft/|()1{}[]?-_+~<>i!lI:. \n\n";
 
   std::string opt;
   std::cout << "enter the name of the ramp or a new ramp: " << std::flush;
   std::getline(std::cin, opt);
 
   if (opt == "16 hybrid")
-    defRamp = "█▓▒░@#%*+=-:. ";
+    defRamp = "█@#%*▓▒░+=-:. ";
   else if (opt == "16 blocks")
-    defRamp = "█▛▜▙▟▌▐▓▒░▀▄●•∙ ";
+    defRamp = "█▛▜▙▟▌▐▀▄▓▒░●•∙ ";
   else if (opt == "16 ascii")
     defRamp = "$@B%8WM#*oahbd:. ";
   else if (opt == "32 hybrid")
-    defRamp = "█▓▒░$@B%8&WM#*oahkbdpqwmZO0+-:.' ";
+    defRamp = "█$@B%8&WM#▓▒░*oahkbdpqwmZO0+-:.' ";
   else if (opt == "32 blocks")
-    defRamp = "█▛▜▙▟▌▐▓▒░▀▄▆▅▃▂▁●◉◎○•∙·;:~-='` ";
+    defRamp = "█▛▜▙▟▌▐▀▄▆▅▃▓▒░▂▁●◉◎○•∙·;:~-='` ";
   else if (opt == "32 ascii")
     defRamp = "$@B%8&WM#*oahkbdpqwmZO0QLCJUY+:. ";
   else if (opt == "64 hybrid")
@@ -110,9 +110,9 @@ void CLI::editRamp()
   else if (opt == "64 ascii")
     defRamp = "$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/|()1{}[]?-_+~<>i!lI:. ";
   else if (opt == "64 blocks")
-    defRamp = "█▇▉▛▜▙▟▓▆▊●◖◗◕◆■▅▋◐◑◒◓◉◈▣▤▥▦▧▨▩▒▄▌▐▀▞▚▃▍◎◊□◌◍░▖▗▝▘▂▎•◦∙·∘°˙'`. ";
+    defRamp = "█▇▉▛▜▙▟▓▆▊▒▄▝▘▂▎▌▐▀▞▚▃▍▋▅●◖◗◕◆■◐◑◒◓◉◈▣▤▥▦▧▨▩◎◊□◌◍░▖▗•◦∙·∘°˙'`. ";
   else if (opt == "default")
-    defRamp = "$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/|()1{}[]?-_+~<>i!lI:. ";
+    defRamp = "@$B%8&WM#ZO0QLCJUYX*hkoabdpqwmzcvunxrjft/|()1{}[]?-_+~<>i!lI:. ";
   else
     defRamp = opt;
 
