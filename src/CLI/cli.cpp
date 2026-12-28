@@ -1,6 +1,8 @@
 #include "cli.h"
 #include "init.h"
 #include "editor.h"
+#include "layout.h"
+
 #include <iostream>
 #include <string>
 
@@ -15,11 +17,6 @@ void CLI::run(int argc, char *argv[])
       help();
       return;
     }
-    else if (command == "ver")
-    {
-      version();
-      return;
-    }
     else if (command == "canvas")
     {
       Initializer initializer;
@@ -28,6 +25,11 @@ void CLI::run(int argc, char *argv[])
       editor.run(config);
       return;
     }
+  }
+  else if (argc < 2)
+  {
+    info();
+    return;
   }
   Initializer initializer;
   Config config = initializer.parse(argc - 1, argv + 1);
@@ -49,8 +51,8 @@ void CLI::help()
             << "  Key 1: Pencil, Key 2: Eraser, Key 3: Rectangle \n"
             << "  Scroll: Tool Size, Space + Scroll: Tool's Brightness / Value, ^ + Scroll: Tool's Softness \n"
             << "\n \033[7m OPTIONS \033[0m \n"
-            << "  help:                 Show this help message \n"
-            << "  ver:                  Show current version\n"
+            << "  ascii-dle help:             Show this help message \n"
+            << "  ascii-dle:                  Show current version & info\n"
             << "\n \033[7m EXAMPLES \033[0m \n"
             << "  ascii-dle canvas 150 50 20 90 255 255 255 255 retro.txt  150x50 Retro Blue Background & White Text Canvas\n"
             << "  ascii-dle canvas 300 10                                  300x10 Wide Canvas with default terminal colors\n"
@@ -59,7 +61,16 @@ void CLI::help()
             << "  ascii-dle canvas 150 50 0 0 0 255 255 255 noir.txt       150x50 Pure Black N White\n"
             << "  ascii-dle canvas 150 50 255 255 255                      150x50 White background \n\n";
 }
-void CLI::version()
+void CLI::info()
 {
-  std::cout << "ASCII-DLE Alpha v0.0.58";
+  std::string title = R"art(
+ /█▀▀█     /░░░    /░░░░    /░░░    /░░░            /░░░     /░      /█▀▀▀
+│ ▓▓▓▓    │ ▒_/   │ ▒__/   │/_▒/   │/_▒/    /░░░   │-▒_/▒   │ ▒     │ ▓▓▓▓  
+│_▒_/▒    │/_▓    │ ▓       │ ▓     │ ▓    │ ▒▒▒   │ ▓│ ▓   │ ▓     │_▒_/  
+│ ░│ ░    /███    │ ████    /███    /███   │/__/   │ ███/   │ ███   │ ░░░░ 
+│_/|_/   │/__/    │/___/   │/__/   │/__/           │/__/    │/__/   │/___/ 
+)art";
+  std::string bottomContent = highlight(" ascii doodler with a neat CLI made by larper for larpers ") + "\nASCII-DLE Alpha v0.0.8\n";
+  centerAlign(bottomContent, 75);
+  std::cout << +"\n\n" + title + '\n' + bottomContent + "\n\n";
 }

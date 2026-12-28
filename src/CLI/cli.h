@@ -7,6 +7,6 @@ public:
 
 private:
   void help();
-  void version();
+  void info();
   void init(int argc, char *argv[]);
 };

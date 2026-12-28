@@ -1,26 +1,42 @@
 #include "layout.h"
 
-void centerAlign(std::string &str, int w)
+int getWidth(const std::string &str)
 {
   int len = 0;
   bool esc = false;
-  for (char c : str) // center it
+  for (unsigned char c : str)
   {
     if (c == '\033')
-      esc = true; // its an escape character, which we dont count
+      esc = true;
     else if (esc && c == 'm')
       esc = false;
-    else if (!esc)
+    else if (!esc && (c & 0xC0) != 0x80)
       len++;
   }
-  if (len < w)
+  return len;
+}
+
+void centerAlign(std::string &str, int w)
+{
+  std::stringstream ss(str);
+  std::string line, res;
+  while (std::getline(ss, line, '\n'))
   {
-    int pad = w - len;
-    int lPad = pad / 2;
-    int rPad = pad - lPad;
-    str.insert(0, lPad, ' ');
-    str.append(rPad, ' ');
+    int len = getWidth(line);
+    if (len < w)
+    {
+      int pad = w - len;
+      int lpad = pad / 2;
+      int rPad = pad - lpad;
+      line.insert(0, lpad, ' ');
+      line.append(rPad, ' ');
+    }
+    res += line + "\n";
   }
+  if (!str.empty() && str.back() != '\n' && !res.empty()) // if the string doesnt end w '\n'. remove the extra one added by the loop
+    res.pop_back();
+
+  str = res;
 }
 
 void wrap(std::string &str, int w)
