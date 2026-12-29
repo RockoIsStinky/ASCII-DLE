@@ -1,6 +1,9 @@
 #pragma once
 
 #include <cstdint>
+#include <algorithm>
+#include <cmath>
+
 #include "tool.h"
 #include "toolInput.h"
 #include "canvas.h"
