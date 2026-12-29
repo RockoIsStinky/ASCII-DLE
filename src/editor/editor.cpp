@@ -70,8 +70,7 @@ void Editor::promptSave(const Canvas &canvas, Config &config)
             << "\033[?1006l"
             << "\033[?25h"
             << std::flush;
-
-  char *rawPath = readline("\033[107m Enter file path (.txt): \033[49m ");
+  char *rawPath = readline("\033[7m Enter file path (.txt): \033[0m");
   if (rawPath)
   {
     path = rawPath;
@@ -174,7 +173,7 @@ void Editor::renderWindow(const Renderer &renderer, const Canvas &canvas, Config
   centerAlign(nameBar, config.w);
   highlight(nameBar);
   std::cout << "\033[H"
-            << "\033[30;107m" << nameBar << "\033[0m\n";
+            << "\033[7m" + nameBar + "\033[0m";
   renderer.render(canvas);
 }
 
