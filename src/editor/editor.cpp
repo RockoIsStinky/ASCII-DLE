@@ -43,6 +43,10 @@ void Editor::setBackground(int r, int g, int b)
 void Editor::saveDrawing(const Canvas &canvas, Config &config)
 {
   std::string saveStr = renderer.getFrame(canvas);
+  if (config.outputPath[0] == '~')
+  {
+    config.outputPath.replace(0, 1, std::getenv("HOME"));
+  } // ~ means home, we gotta redirect for sum reason
   std::ofstream outFile(config.outputPath);
   if (!outFile.is_open())
   {
