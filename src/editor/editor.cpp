@@ -71,7 +71,7 @@ void Editor::promptSave(const Canvas &canvas, Config &config)
             << "\033[?25h"
             << std::flush;
 
-  char *rawPath = readline("\033[107m Enter file path: \033[49m ");
+  char *rawPath = readline("\033[107m Enter file path (.txt): \033[49m ");
   if (rawPath)
   {
     path = rawPath;
