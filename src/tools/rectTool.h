@@ -12,8 +12,10 @@ public:
   void run(Canvas &canvas, const ToolInput &input) override;
   int getVal() const override { return val; }
   bool canChange() const override { return changeable; }
+  bool releaseBased() const override { return isReleasedBased; }
 
 private:
   uint8_t val = 0;
+  bool isReleasedBased = true;
   bool changeable = true;
 };

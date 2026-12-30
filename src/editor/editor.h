@@ -13,6 +13,7 @@
 #include "toolInput.h"
 #include "paintTool.h"
 #include "rectTool.h"
+#include "lineTool.h"
 
 // toolbar
 #include "toolbar.h"

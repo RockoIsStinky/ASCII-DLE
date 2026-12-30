@@ -7,4 +7,6 @@ struct ToolInput
   int val;
   int rad;
   float blur;
+  float xScale = 0.75f;
+  float yScale = 1.8f;
 };

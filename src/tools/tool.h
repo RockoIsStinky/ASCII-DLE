@@ -12,4 +12,5 @@ public:
 
   virtual int getVal() const = 0;
   virtual bool canChange() const = 0;
+  virtual bool releaseBased() const = 0;
 };

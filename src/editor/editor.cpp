@@ -9,8 +9,9 @@ Tracker tracker;
 ToolInput toolInput;
 PaintTool pencil(0, true), eraser(255, false); // the last property is the value change property
 RectTool rectangle(0, true);
+LineTool line(0, true);
 // TOOLBAR
-Toolbar toolbar({&pencil, &eraser, &rectangle});
+Toolbar toolbar({&pencil, &eraser, &rectangle, &line});
 
 Tool *initialTool = toolbar.getTool();
 int toolVal = initialTool->getVal();
@@ -231,7 +232,7 @@ void Editor::run(Config &config, std::string ramp)
       {
         if (ev.released)
         {
-          if (currTool == &rectangle)
+          if (currTool->releaseBased())
           {
             // only draw the rectangle once we release it, i might have a seperate variable for this later on for shape tools
             // intstead of just == &rectangle
@@ -242,7 +243,7 @@ void Editor::run(Config &config, std::string ramp)
           tracker.save(canvas);
         }
         // rectanglephobic :O :O :O :O
-        if (drawing && currTool != &rectangle)
+        if (drawing && !currTool->releaseBased())
         {
           updateToolInput(toolInput, sX, sY, cX, cY, toolVal, toolSize, toolBlur);
           currTool->run(canvas, toolInput);
@@ -253,10 +254,10 @@ void Editor::run(Config &config, std::string ramp)
     {
       Canvas preview = canvas;
       // only refreshes when the canvas changed, that's why u cant see ur cursor at the start
-      if (currTool == &rectangle)
+      if (currTool->releaseBased())
       {
 
-        updateToolInput(toolInput, (drawing) ? sX : (cX + 1), (drawing) ? sY : (cY + 1), cX, cY, toolVal, toolSize, toolBlur);
+        updateToolInput(toolInput, (drawing) ? sX : (cX), (drawing) ? sY : (cY), cX, cY, toolVal, toolSize, toolBlur);
         currTool->run(preview, toolInput);
       }
       else

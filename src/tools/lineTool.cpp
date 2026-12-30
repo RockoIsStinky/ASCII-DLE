@@ -1,0 +1,43 @@
+#include "lineTool.h"
+
+LineTool::LineTool(uint8_t val, bool changeable) : val(val), changeable(changeable) {}
+
+void LineTool::run(Canvas &canvas, const ToolInput &input)
+{
+  // aabb is abused
+  // adapted from ptp segment distance * capsule sdf
+  float rad = input.rad / 2.0f;
+  float radSq = rad * rad;
+
+  int dX = input.cX - input.sX;
+  int dY = input.cY - input.sY;
+  float lenSq = (dX * input.xScale) * (dX * input.xScale) +
+                (dY * input.yScale) * (dY * input.yScale);
+
+  int xMin = std::max(0, static_cast<int>(std::floor(std::min(input.sX, input.cX) - rad / input.xScale)));
+  int xMax = std::min(canvas.getSizeX() - 1, static_cast<int>(std::ceil(std::max(input.sX, input.cX) + rad / input.xScale)));
+  int yMin = std::max(0, static_cast<int>(std::floor(std::min(input.sY, input.cY) - rad / input.yScale)));
+  int yMax = std::min(canvas.getSizeY() - 1, static_cast<int>(std::ceil(std::max(input.sY, input.cY) + rad / input.yScale)));
+  for (int pY = yMin; pY <= yMax; pY++)
+  {
+    for (int pX = xMin; pX <= xMax; pX++)
+    {
+      float pxTrue = (pX - input.sX) * input.xScale;
+      float pyTrue = (pY - input.sY) * input.yScale;
+
+      float dxTrue = dX * input.xScale;
+      float dyTrue = dY * input.yScale;
+      // if it was ints, diagonal would explode (acording to the formula)
+      float t = (lenSq == 0) ? 0.0f : std::clamp(static_cast<float>(pxTrue * dxTrue + pyTrue * dyTrue) / lenSq, 0.0f, 1.0f); // division by 0 go nono
+      float closestX = dxTrue * t;
+      float closestY = dyTrue * t;
+
+      float distSq = (pxTrue - closestX) * (pxTrue - closestX) +
+                     (pyTrue - closestY) * (pyTrue - closestY);
+      if (distSq <= radSq)
+      {
+        canvas.setPx(pX, pY, input.val);
+      }
+    }
+  }
+}

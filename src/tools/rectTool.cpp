@@ -14,16 +14,13 @@ void RectTool::run(Canvas &canvas, const ToolInput &input)
   int minY = std::clamp(std::min(input.sY, input.cY), 0, canvas.getSizeY() - 1);
   int maxY = std::clamp(std::max(input.sY, input.cY), 0, canvas.getSizeY() - 1);
 
-  float xScale = 1.2f;
-  float yScale = 1.8f;
-
-  float maxRadX = ((maxX - minX) / 2) / xScale;
-  float maxRadY = ((maxY - minY) / 2) * yScale;
+  float maxRadX = ((maxX - minX) / 2.0f) * input.xScale;
+  float maxRadY = ((maxY - minY) / 2.0f) * input.yScale;
   float r = std::max(0.0f, std::min({static_cast<float>(input.blur), maxRadX, maxRadY}));
   float rSquared = r * r;
 
-  int rx = static_cast<int>(std::ceil(r * xScale));
-  int ry = static_cast<int>(std::ceil(r / yScale));
+  int rx = static_cast<int>(std::ceil(r / input.xScale));
+  int ry = static_cast<int>(std::ceil(r / input.yScale));
 
   int inMinX = minX + rx;
   int inMaxX = maxX - rx;
@@ -31,15 +28,15 @@ void RectTool::run(Canvas &canvas, const ToolInput &input)
   int inMaxY = maxY - ry;
   // so no segmentation fault, we gotta clamp it
 
-    for (int pY = minY; pY <= inMinY; pY++)
+  for (int pY = minY; pY <= inMinY; pY++)
   {
     int offY = inMinY - pY;
-    float dY = offY * yScale;
+    float dY = offY * input.yScale;
 
     for (int pX = minX; pX <= inMinX; pX++)
     {
       int offX = inMinX - pX;
-      float dX = offX / xScale;
+      float dX = offX * input.xScale;
 
       if ((dX * dX + dY * dY) <= rSquared) // dist formula
       {
