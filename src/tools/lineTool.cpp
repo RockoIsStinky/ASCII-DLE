@@ -14,6 +14,8 @@ void LineTool::run(Canvas &canvas, const ToolInput &input)
   float lenSq = (dX * input.xScale) * (dX * input.xScale) +
                 (dY * input.yScale) * (dY * input.yScale);
 
+  // aabb strikes once again, most aabb applications that you are going to see is just to set a range for the loops
+  // so less passes = faster (a tiny tiny tiny bit)
   int xMin = std::max(0, static_cast<int>(std::floor(std::min(input.sX, input.cX) - rad / input.xScale)));
   int xMax = std::min(canvas.getSizeX() - 1, static_cast<int>(std::ceil(std::max(input.sX, input.cX) + rad / input.xScale)));
   int yMin = std::max(0, static_cast<int>(std::floor(std::min(input.sY, input.cY) - rad / input.yScale)));
@@ -40,9 +42,14 @@ void LineTool::run(Canvas &canvas, const ToolInput &input)
         float dist = std::sqrt(distSq);
         float t = std::clamp(
             (dist - (rad - input.blur)) / input.blur, 0.0f, 1.0f);
-        float smoothstep = t * t * (3.0f - 2.0f * t);
-        int pixelVal = static_cast<int>(255.0f * smoothstep);
-        canvas.setPx(pX, pY, pixelVal);
+        float smoothstep = t * t * (3.0f - 2.0f * t);          // calculate the falloff via the og formula
+        int targetVal = static_cast<int>(255.0f * smoothstep); // 255 * by smoothstep since 255 is the background color
+        int currentPx = canvas.getPx(pX, pY);
+
+        if ((val < 128 && targetVal < currentPx) || (val >= 128 && targetVal > currentPx))
+        { // so the fade wont overlap the previously painted pixels
+          canvas.setPx(pX, pY, targetVal);
+        }
       }
     }
   }

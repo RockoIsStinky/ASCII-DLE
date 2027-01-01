@@ -9,6 +9,14 @@
 #include <algorithm>
 #include <unistd.h>
 
+std::string title = R"art(
+ /█▀▀█     /███    /████    /███    /███            /███     /█      /█▀▀▀
+│ ▓▓▓▓    │ ▓_/   │ ▓__/   │/_▓/   │/_▓/    /███   │-▓_/▓   │ ▓     │ ▓▓▓▓  
+│ ▒_/▒    │/_▒    │ ▒       │ ▒     │ ▒    │ ▒▒▒   │ ▒│ ▒   │ ▒     │ ▒_/  
+│ ░│ ░    /░░░    │ ░░░░    /░░░    /░░░   │/__/   │ ░░░/   │ ░░░   │ ░░░░ 
+│_/|_/   │/__/    │/___/   │/__/   │/__/           │/__/    │/__/   │/___/ 
+)art";
+
 std::string defRamp = "$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/|()1{}[]?-_+~<>i!lI:. ";
 
 void CLI::run(int argc, char *argv[])
@@ -17,12 +25,12 @@ void CLI::run(int argc, char *argv[])
   if (argc >= 2)
   {
     std::string command = argv[1];
-    if (command == "help")
+    if (command == "help" || command == "h")
     {
       help();
       return;
     }
-    else if (command == "canvas")
+    else if (command == "canvas" || command == "new")
     {
       Initializer initializer;
       Config config = initializer.parse(argc - 2, argv + 2);
@@ -50,9 +58,11 @@ void CLI::run(int argc, char *argv[])
 }
 void CLI::help()
 {
-  std::cout << "\nASCII-DLE - SHIITTY ASCII DOODLER: \n"
+  std::cout << '\n'
+            << title << '\n'
+            << highlight(" you gotta admit, this ascii title is hella tuff ") << '\n'
             << "\n \033[7m USAGE \033[0m\n"
-            << "  asciidle canvas [rows] [columns] | [bgR] [bgG] [bgB] [textR] [textG] [textB] | [path/to/savefile.txt] \n"
+            << "  asciidle (canvas or new) [rows] [columns] | [bgR] [bgG] [bgB] [textR] [textG] [textB] | [path/to/savefile.txt] \n"
             << "\n \033[7m ARGS - OPTIONAL  \033[0m\n"
             << "  [rows]                 Canvas width in characters (default: 150) \n"
             << "  [columns]              Canvas height in characters (default: 50) \n"
@@ -60,10 +70,10 @@ void CLI::help()
             << "  [textR, textG, textB]  Text's RGB, HSV Support Coming soon^TM \n"
             << "  [path/to/savefile.txt] The path to where your ascii file will be saved \n"
             << "\n \033[7m CONTROLS \033[0m \n"
-            << "  Key 1: Pencil, Key 2: Eraser, Key 3: Rectangle \n"
+            << "  Key 1: Pencil, Key 2: Eraser, Key 3: Line, Key 4: Rectangle, Key 5: Laso Fill \n"
             << "  Scroll: Tool Size, Space + Scroll: Tool's Brightness / Value, ^ + Scroll: Tool's Softness \n"
             << "\n \033[7m OPTIONS \033[0m \n"
-            << "  ascii-dle help:             Show this help message \n"
+            << "  ascii-dle help or h:        Show this help message \n"
             << "  ascii-dle ramp:             This lets you choose your ascii ramp \n"
             << "  ascii-dle:                  Show current version & info\n"
             << "\n \033[7m EXAMPLES \033[0m \n"
@@ -120,13 +130,6 @@ void CLI::editRamp()
 }
 void CLI::info()
 {
-  std::string title = R"art(
- /█▀▀█     /███    /████    /███    /███            /███     /█      /█▀▀▀
-│ ▓▓▓▓    │ ▓_/   │ ▓__/   │/_▓/   │/_▓/    /███   │-▓_/▓   │ ▓     │ ▓▓▓▓  
-│ ▒_/▒    │/_▒    │ ▒       │ ▒     │ ▒    │ ▒▒▒   │ ▒│ ▒   │ ▒     │ ▒_/  
-│ ░│ ░    /░░░    │ ░░░░    /░░░    /░░░   │/__/   │ ░░░/   │ ░░░   │ ░░░░ 
-│_/|_/   │/__/    │/___/   │/__/   │/__/           │/__/    │/__/   │/___/ 
-)art";
   std::string featuredArt = R"art(@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@Bdu-^                         
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#0|I                        
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@qf!.                      
@@ -176,7 +179,7 @@ kB@@@@@@@@@@@@@@@@@@@@@@@BkCt~^                        't#@@
  .}q@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
  >C@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 )art";
-  std::string bottomContent = highlight(" ASCII DOODLER WRITTEN IN C++ WITH SHITTY CLI MADE BY LARPER FOR LARPERS ") + "\n" + highlight(" ASCII-DLE Alpha v0.1.1 ") + "\n\n\n" + highlight(" KEYBINDS / CONTROLS ") + "\n\n" + highlight(" SPACE + SCROLL ") + " VALUE CHANGE \n" + highlight(" ^ + SPACE ") + " SOFTNESS\n\n\n" + highlight(" TOOLS ") + "\n\n" + highlight(" 1 ") + " PAINT " + highlight(" 2 ") + " ERASER" + highlight(" 3 ") + " RECTANGLE " + "\n\n" + highlight(" CURRENT RAMP ") + " " + defRamp + "\n\n";
+  std::string bottomContent = highlight(" ASCII DOODLER WRITTEN IN C++ WITH SHITTY CLI MADE BY LARPER FOR LARPERS ") + "\n" + highlight(" ASCII-DLE Alpha v0.1.4 ") + "\n\n\n" + highlight(" KEYBINDS / CONTROLS ") + "\n\n" + highlight(" SPACE + SCROLL ") + " VALUE CHANGE \n" + highlight(" ^ + SPACE ") + " SOFTNESS\n\n\n" + highlight(" TOOLS ") + "\n\n" + highlight(" 1 ") + " PAINT " + highlight(" 2 ") + " ERASER " + highlight(" 3 ") + " LINE " + highlight(" 4 ") + " RECTANGLE " + highlight(" 5 ") + " LASSO FILL " + "\n\n" + highlight(" CURRENT RAMP ") + " " + defRamp + "\n\n";
   std::string rightContent = "\n\n" + title + '\n' + bottomContent;
 
   size_t posL = 0, posR = 0;

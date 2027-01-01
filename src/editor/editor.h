@@ -14,6 +14,7 @@
 #include "paintTool.h"
 #include "rectTool.h"
 #include "lineTool.h"
+#include "lassoFill.h"
 
 // toolbar
 #include "toolbar.h"
