@@ -1,16 +1,19 @@
 CXX = clang++
-CXXFLAGS = -std=c++17 -Wall -Wextra
+CXXFLAGS = -std=c++17 -Wall -Wextra -MMD -MP
 INCLUDES = -Isrc/editor -Isrc/input -Isrc/rendering -Isrc/tools -Isrc/toolbar -Isrc/tracker -Isrc/CLI
 LDFLAGS = -lreadline
 
 SOURCES = $(shell find src -name '*.cpp')
 TARGET = build/ascii-dle
+DEPS = build/dependencies.d
 
 all: $(TARGET)
 
 $(TARGET): $(SOURCES)
 	mkdir -p build
-	$(CXX) $(CXXFLAGS) $(INCLUDES) $(SOURCES) -o $(TARGET) $(LDFLAGS)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) -MF $(DEPS) $(SOURCES) -o $(TARGET) $(LDFLAGS)
+
+-include $(DEPS)
 
 run: all
 	./$(TARGET)

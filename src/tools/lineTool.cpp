@@ -36,7 +36,13 @@ void LineTool::run(Canvas &canvas, const ToolInput &input)
                      (pyTrue - closestY) * (pyTrue - closestY);
       if (distSq <= radSq)
       {
-        canvas.setPx(pX, pY, input.val);
+        // sdf + smoothstep falloff
+        float dist = std::sqrt(distSq);
+        float t = std::clamp(
+            (dist - (rad - input.blur)) / input.blur, 0.0f, 1.0f);
+        float smoothstep = t * t * (3.0f - 2.0f * t);
+        int pixelVal = static_cast<int>(255.0f * smoothstep);
+        canvas.setPx(pX, pY, pixelVal);
       }
     }
   }
