@@ -10,12 +10,78 @@
 
 int columns = 0, rows = 0;
 
+void Initializer::parseCol(std::string ipt, int (&col)[3])
+{ // mega helpfull function
+  if (ipt.size() < 5 || ipt.back() != ')' || (ipt.substr(0, 4) != "hsv(" && ipt.substr(0, 4) != "rgb("))
+  {
+    std::cerr << "invalid format. expected hsv(h, s, v) or rgb(r, g, b) with quotations around them\n";
+    std::exit(1);
+  }
+  std::string vals = ipt.substr(4, ipt.size() - 5);
+  size_t comma1 = vals.find(',');             // red the first comma
+  size_t comma2 = vals.find(',', comma1 + 1); // start from the 2nd comma since we dont want to receive it again
+  if (comma1 == std::string::npos ||
+      comma2 == std::string::npos ||
+      comma1 == 0 ||
+      comma2 == comma1 + 1 ||
+      comma2 == vals.size() - 1)
+  {
+    std::cerr << "invalid format. expected hsv(h, s, v) or rgb(r, g, b)\n";
+    std::exit(1);
+  }
+
+  float val1 = std::stof(vals.substr(0, comma1));
+  float val2 = std::stof(vals.substr(comma1 + 1, comma2 - comma1 - 1));
+  float val3 = std::stof(vals.substr(comma2 + 1));
+
+  if (ipt.substr(0, 4) == "hsv(" && ipt.back() == ')')
+  {
+
+    float s = val2 / 100.0f;
+    float v = val3 / 100.0f;
+
+    val1 = std::clamp(val1, 0.0f, 359.999f);
+
+    s = std::clamp(s, 0.0f, 1.0f);
+    v = std::clamp(v, 0.0f, 1.0f);
+
+    float c = v * s;
+    float x = c * (1.0f - std::abs(std::fmod(val1 / 60.0f, 2.0f) - 1.0f));
+    float m = v - c;
+
+    float r1, g1, b1;
+
+    if (val1 < 60)
+      r1 = c, g1 = x, b1 = 0;
+    else if (val1 < 120)
+      r1 = x, g1 = c, b1 = 0;
+    else if (val1 < 180)
+      r1 = 0, g1 = c, b1 = x;
+    else if (val1 < 240)
+      r1 = 0, g1 = x, b1 = c;
+    else if (val1 < 300)
+      r1 = x, g1 = 0, b1 = c;
+    else
+      r1 = c, g1 = 0, b1 = x;
+
+    col[0] = static_cast<int>((r1 + m) * 255);
+    col[1] = static_cast<int>((g1 + m) * 255);
+    col[2] = static_cast<int>((b1 + m) * 255);
+  }
+  if (ipt.substr(0, 4) == "rgb(" && ipt.back() == ')')
+  { // clamping it
+    col[0] = std::clamp(static_cast<int>(val1), 0, 255);
+    col[1] = std::clamp(static_cast<int>(val2), 0, 255);
+    col[2] = std::clamp(static_cast<int>(val3), 0, 255);
+  }
+}
+
 Config Initializer::parse(int argc, char *argv[])
 {
 
-  if (argc != 2 && argc != 5 && argc != 8)
-  { // cuz we passed argc - 1
-    std::cerr << "invalid arugment, Try 'asii-dle help'.\n";
+  if (argc < 2 || argc > 5)
+  {
+    std::cerr << "invalid argument. try 'ascii-dle help'.\n";
     std::exit(1);
   }
   Config config;
@@ -24,8 +90,12 @@ Config Initializer::parse(int argc, char *argv[])
     if (argc >= 2)
     {
       std::string_view lastArg(argv[argc - 1]);
-      if (lastArg.size() > 4 && lastArg.substr(lastArg.size() - 4) == ".txt")
-        config.outputPath = argv[argc - 1]; // write file
+
+      if (argc >= 3 && lastArg.size() >= 4 && lastArg.substr(lastArg.size() - 4) == ".txt")
+      {
+        config.outputPath = argv[argc - 1];
+        argc--;
+      }
 
       getSize();
       std::string_view w_arg(argv[0]);
@@ -34,23 +104,20 @@ Config Initializer::parse(int argc, char *argv[])
       config.w = (w_arg == "max") ? columns : std::stoi(std::string(w_arg));
       config.h = (h_arg == "max") ? rows : std::stoi(std::string(h_arg));
 
-      if (config.w > columns || config.h > rows)
+      if (config.w <= 0 || config.h <= 0 ||
+          config.w > columns || config.h > rows)
       {
-        std::cerr << "canvas size too big, current max capacity: " << columns << ", " << rows << '\n';
+        std::cerr << "canvas size not valid, current max capacity: " << columns << ", " << rows << '\n';
         std::exit(1);
       }
     }
-    if (argc >= 5)
-    {
-      config.bR = std::stoi(argv[2]);
-      config.bG = std::stoi(argv[3]);
-      config.bB = std::stoi(argv[4]);
+    if (argc >= 3)
+    { // ascii-dle new max max "hsv(10, 10, 10)" "rgb(10, 10, 10)", yes they gotta be quoted or zsh will throw an error
+      parseCol(argv[2], config.bCol);
     }
-    if (argc >= 8)
+    if (argc >= 4)
     {
-      config.tR = std::stoi(argv[5]);
-      config.tG = std::stoi(argv[6]);
-      config.tB = std::stoi(argv[7]);
+      parseCol(argv[3], config.tCol);
     }
   }
   catch (const std::exception &)

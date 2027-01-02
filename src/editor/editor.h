@@ -38,8 +38,8 @@ class Editor
 {
 public: // pog
   void run(Config &config, std::string ramp);
-  void setText(int r, int g, int b);
-  void setBackground(int r, int g, int b);
+  void setText(int ipt[3]);
+  void setBackground(int ipt[3]);
   void updateToolInput(ToolInput &input, int sX, int sY, int cX, int cY, int val, int rad, float blur);
   void saveDrawing(const Canvas &canvas, Config &config);
   void promptSave(const Canvas &canvas, Config &config);

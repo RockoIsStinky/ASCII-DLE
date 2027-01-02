@@ -1,5 +1,6 @@
 // the main code that runs everythang
 #include "editor.h"
+
 // making variables global so no passes are needed
 Renderer renderer;
 Input input;
@@ -32,14 +33,15 @@ void Editor::updateToolInput(ToolInput &input, int sX, int sY, int cX, int cY, i
   input.rad = rad;
   input.blur = blur;
 }
-// rgb gives me direct conversion, although i would prefer hsv
-void Editor::setText(int r, int g, int b)
-{ // color setters go brrr
+void Editor::setText(int ipt[3])
+{ // color setters go brrr, rgb gives me direct conversion, although i would prefer hsv
+  int r = ipt[0], g = ipt[1], b = ipt[2];
   std::cout << "\033[38;2;" << r << ";" << g << ";" << b << "m";
 }
-void Editor::setBackground(int r, int g, int b)
+void Editor::setBackground(int ipt[3])
 {
   char buf[32];
+  int r = ipt[0], g = ipt[1], b = ipt[2];
   snprintf(buf, sizeof(buf), "\033]11;rgb:%02x/%02x/%02x\007", r, g, b);
   std::cout << buf << "\033[2J\033[H" << std::flush;
 }
@@ -65,7 +67,7 @@ void Editor::promptSave(const Canvas &canvas, Config &config)
 
   input.disableRaw(); // so we can navigate n input normally
 
-  setText(config.tR, config.tG, config.tB);
+  setText(config.tCol);
 
   // all the ansi is to stop the mouse tracking(3l and 6l) and show cursor
   std::cout << "\r\033[2K"
@@ -177,6 +179,7 @@ void Editor::renderWindow(const Renderer &renderer, const Canvas &canvas, Config
   highlight(nameBar);
   std::cout << "\033[H"
             << "\033[7m" + nameBar + "\033[0m";
+  setText(config.tCol);
   renderer.render(canvas);
 }
 
@@ -191,8 +194,8 @@ void Editor::run(Config &config, std::string ramp)
   Canvas canvas(config.w, config.h, 255);
   tracker.save(canvas); // so we can undo the first draw
   // init background color
-  setBackground(config.bR, config.bG, config.bB);
-  setText(config.tR, config.tG, config.tB);
+  setBackground(config.bCol);
+  setText(config.tCol);
   // set my variables so everything wont get messed up once loop starts
   toolSize = 3;
   toolBlur = 0.0f;

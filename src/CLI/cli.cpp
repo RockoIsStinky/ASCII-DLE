@@ -62,12 +62,12 @@ void CLI::help()
             << title << '\n'
             << highlight(" you gotta admit, this ascii title is hella tuff ") << '\n'
             << "\n \033[7m USAGE \033[0m\n"
-            << "  asciidle (canvas or new) [rows] [columns] | [bgR] [bgG] [bgB] [textR] [textG] [textB] | [path/to/savefile.txt] \n"
+            << "  asciidle (canvas or new) [rows] [columns] | [bgCol] [textCol] | [path/to/savefile.txt] \n"
             << "\n \033[7m ARGS - OPTIONAL  \033[0m\n"
             << "  [rows]                 Canvas width in characters (default: 150) \n"
             << "  [columns]              Canvas height in characters (default: 50) \n"
-            << "  [bgR, bgG, bgB]        Background's RGB, HSV support coming soon^TM \n"
-            << "  [textR, textG, textB]  Text's RGB, HSV Support Coming soon^TM \n"
+            << "  [bgCol]                Background color: \"rgb(r, g, b)\" or \"hsv(h, s, v)\"\n"
+            << "  [textCol]              Text color: \"rgb(r, g, b)\" or \"hsv(h, s, v)\"\n"
             << "  [path/to/savefile.txt] The path to where your ascii file will be saved \n"
             << "\n \033[7m CONTROLS \033[0m \n"
             << "  Key 1: Pencil, Key 2: Eraser, Key 3: Line, Key 4: Rectangle, Key 5: Laso Fill \n"
