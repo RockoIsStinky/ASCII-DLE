@@ -12,9 +12,10 @@ PaintTool pencil(0, true), eraser(255, false); // the last property is the value
 RectTool rectangle(0, true);
 LineTool line(0, true);
 LassoFill lassoFill(0, true);
+FillTool fillTool(0, true);
 
 // TOOLBAR
-Toolbar toolbar({&pencil, &eraser, &line, &rectangle, &lassoFill});
+Toolbar toolbar({&pencil, &eraser, &line, &fillTool, &rectangle, &lassoFill});
 
 Tool *initialTool = toolbar.getTool();
 int toolVal = initialTool->getVal();

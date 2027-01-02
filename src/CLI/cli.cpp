@@ -70,7 +70,7 @@ void CLI::help()
             << "  [textCol]              Text color: \"rgb(r, g, b)\" or \"hsv(h, s, v)\"\n"
             << "  [path/to/savefile.txt] The path to where your ascii file will be saved \n"
             << "\n \033[7m CONTROLS \033[0m \n"
-            << "  Key 1: Pencil, Key 2: Eraser, Key 3: Line, Key 4: Rectangle, Key 5: Laso Fill \n"
+            << "  Key 1: Pencil, Key 2: Eraser, Key 3: Line, Key 4: Fill, Key 5: Rectangle, Key 6: Laso Fill \n"
             << "  Scroll: Tool Size, Space + Scroll: Tool's Brightness / Value, ^ + Scroll: Tool's Softness \n"
             << "\n \033[7m OPTIONS \033[0m \n"
             << "  ascii-dle help or h:        Show this help message \n"
