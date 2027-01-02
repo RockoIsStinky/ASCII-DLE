@@ -16,9 +16,9 @@ ASCII-DLE is a piece of shitty software made to run natively in your terminal (f
 # FEATURES <img src="https://emoji.slack-edge.com/T09V59WQY1E/emotiangel/f9fb3832ac8f7b64.png" width=20>
 - **IT'S JUST LIKE MS PAINT! BUT WORSE. Uses termios to parse inputs / track mouse events directly in the terminal ™**
 - **LASO FILL TOOL** NO OTHER TERMINAL ASCII MS PAINT RIPOFF HAS THE LASSO FILL TOOL RAHHH
+- **TOOLS** Brush, Eraser, Line, Fill, Rectangle, Lasso Fill 
 - **ASCII CUSTOM & PRESET RAMPS UTF-8 SUPPORT**
 - **TOOL PROPERTIES** Value, Softness, Size
-- **TOOLS** Brush, Eraser, Rectangle 
 - **UNDO / REDO Support**
 - **SUPER RAD CLI**
 
